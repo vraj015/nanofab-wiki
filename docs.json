@@ -1,72 +1,83 @@
 {
   "$schema": "https://mintlify.com/docs.json",
-  "theme": "mint",
-  "name": "Mintlify Starter Kit",
+  "name": "UCSB Nanofab",
+  "theme": "maple",
   "colors": {
-    "primary": "#16A34A",
-    "light": "#07C983",
-    "dark": "#15803D"
+    "primary": "#003660",
+    "light": "#0075C4",
+    "dark": "#001F3F"
   },
   "favicon": "/favicon.svg",
   "navigation": {
-    "pages": [
+    "tabs": [
       {
-        "group": "Getting Started",
-        "pages": [
-          "index",
-          "quickstart"
+        "tab": "User Guide",
+        "groups": [
+          {
+            "group": "Getting Started",
+            "pages": [
+              "introduction",
+              "getting-started/access-and-registration",
+              "getting-started/lab-orientation",
+              "getting-started/lab-rules",
+              "getting-started/faq"
+            ]
+          },
+          {
+            "group": "Equipment",
+            "pages": [
+              "equipment/overview",
+              "equipment/lithography",
+              "equipment/deposition",
+              "equipment/dry-etch",
+              "equipment/wet-processing",
+              "equipment/thermal-processing",
+              "equipment/packaging",
+              "equipment/metrology"
+            ]
+          },
+          {
+            "group": "Recipes & Processes",
+            "pages": [
+              "recipes/lithography",
+              "recipes/deposition",
+              "recipes/dry-etching",
+              "recipes/wet-etching",
+              "recipes/packaging"
+            ]
+          },
+          {
+            "group": "Resources",
+            "pages": [
+              "resources/calculators-and-utilities",
+              "resources/process-control-data",
+              "resources/chemical-list",
+              "resources/research-and-publications"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Services",
+        "groups": [
+          {
+            "group": "Access & Rates",
+            "pages": [
+              "services/overview",
+              "services/ucsb-researchers",
+              "services/external-users",
+              "services/remote-fabrication"
+            ]
+          }
         ]
       }
-    ],
-    "global": {
-      "anchors": [
-        {
-          "anchor": "Documentation",
-          "href": "https://mintlify.com/docs",
-          "icon": "book-open-cover"
-        },
-        {
-          "anchor": "Blog",
-          "href": "https://mintlify.com/blog",
-          "icon": "newspaper"
-        }
-      ]
-    }
-  },
-  "logo": {
-    "light": "/logo/light.svg",
-    "dark": "/logo/dark.svg"
-  },
-  "navbar": {
-    "links": [
-      {
-        "label": "Support",
-        "href": "mailto:hi@mintlify.com"
-      }
-    ],
-    "primary": {
-      "type": "button",
-      "label": "Dashboard",
-      "href": "https://app.mintlify.com"
-    }
-  },
-  "contextual": {
-    "options": [
-      "copy",
-      "view",
-      "chatgpt",
-      "claude",
-      "perplexity",
-      "mcp",
-      "cursor",
-      "vscode"
     ]
   },
-  "footer": {
-    "socials": {
-      "x": "https://x.com/mintlify",
-      "github": "https://github.com/mintlify",
-      "linkedin": "https://linkedin.com/company/mintlify"
+  "navbar": {
+    "primary": {
+      "type": "button",
+      "label": "SignupMonkey",
+      "href": "http://signupmonkey.ece.ucsb.edu"
     }
   }
 }

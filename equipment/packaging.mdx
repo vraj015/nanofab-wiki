@@ -1,0 +1,78 @@
+---
+title: "Packaging and Singulation Tools at UCSB Nanofab"
+sidebarTitle: "Packaging"
+description: "Guide to dicing, cleaving, flip-chip bonding, wafer bonding, and vacuum sealing tools in the UCSB Nanofab back-end fabrication lab."
+---
+
+Back-end fabrication — the steps that singulate, bond, and package your devices after wafer-level processing — takes place primarily in the Back-End Lab (Room 1111, ESB). This area provides tools for dicing full wafers into individual chips, precision cleaving along crystal planes, eutectic and thermo-compression wafer bonding, flip-chip die attachment, and vacuum sealing for packaging and storage. Proper chip design at the layout stage is essential for successful singulation — plan your dicing streets and cleave lanes before you finalize your mask set.
+
+<Note>
+**Coming Summer 2026:** A new **ProtoFab** facility is opening at the OASIS building at UCSB. ProtoFab will expand the Nanofab's back-end and assembly capabilities. Watch the Nanofab website and SignupMonkey for announcements on tool availability and access procedures for the new facility.
+</Note>
+
+## Dicing Saw
+
+| Tool | Manufacturer | Model | Location | Max Wafer | Notes |
+|------|-------------|-------|----------|-----------|-------|
+| Dicing Saw (ADT 7100) | Advanced Dicing Technologies | ADT 7100 | Room 1111 | Up to 8" (200 mm) | Semi-automatic; UV-release tape mounting; multi-angle cut maps |
+
+The ADT 7100 is a precision dicing saw that can automatically execute cut maps at 0° and 90° (and other angles) with alignment to on-wafer features to within a few microns. Wafers are mounted on UV-release dicing tape using the included ADT WM-966 tape applicator; after dicing, chips are released from the tape using an Ultron Systems UH104-8 UV lamp system.
+
+<Warning>
+**Blade selection matters:** The Nanofab stocks Thermocarbon Resnoid dicing blades. Contact staff to confirm which blade is appropriate for your substrate material (Si, GaAs, InP, glass, etc.) before scheduling time on the saw. Using the wrong blade can cause chipping, delamination, or blade breakage.
+</Warning>
+
+### Chip Design Guidelines for Dicing
+
+Before finalizing your mask layout, observe the following design guidelines for dicing compatibility:
+
+- **Dicing street width:** Minimum **250 µm** recommended to allow the blade kerf plus alignment tolerance without cutting into active device areas.
+- **Alignment crosses:** Include alignment cross marks in your dicing streets to allow the tool's vision system to register and align cuts to your device grid.
+- **Street cleanliness:** Keep dicing streets free of tall, fragile features (bond pads excepted) to reduce edge chipping.
+- **Polygon cuts:** Approximate circular or non-rectangular coring is possible using the polygon cutting mode — contact the supervisor for details.
+
+<Tip>
+If you need to dice individual small chips (rather than full wafers), you can mount pieces to a carrier wafer on UV-release tape. Contact staff for chip-on-carrier mounting procedures.
+</Tip>
+
+## Wafer Cleavers
+
+For substrates with well-defined crystal cleavage planes (e.g., GaAs, InP, Si along ⟨110⟩), cleaving provides a faster, damage-free alternative to dicing and produces mirror-smooth facets — critical for laser facets and waveguide end-facets.
+
+| Tool | Manufacturer | Model | Location | Method | Notes |
+|------|-------------|-------|----------|--------|-------|
+| Automated Wafer Cleaver (Loomis LSD-155LT) | Loomis Industries | LSD-155LT | Room 1111 | Automated scribe and break | Precise, repeatable cleaves; suitable for full bars from wafers |
+| Manual Cleaver (PELCO Flipscribe) | Ted Pella (PELCO) | Flip-Scribe | Room 1111 | Manual scribe and break | Quick, single-chip cleaves; lower repeatability than automated |
+
+<Note>
+Cleaving is particularly important for edge-emitting laser fabrication, where the cleaved facet serves as the mirror of the laser cavity. The Loomis LSD-155LT provides far more repeatable facet placement than manual cleaving. Contact the tool supervisor to review your bar design (bar width, row spacing, cleave direction) before your cleaving run.
+</Note>
+
+## Flip-Chip Bonder
+
+| Tool | Manufacturer | Location | Bond Types | Notes |
+|------|-------------|----------|-----------|-------|
+| Flip-Chip Bonder (Finetech) | Finetech | Room 1111 | Thermo-compression, eutectic, adhesive flip-chip | High accuracy (≤1 µm) die placement; heated bond stage; handles small die |
+
+The Finetech flip-chip bonder provides precision die-level bonding for attaching chips face-down onto substrates, interposers, or other chips. It is used for photonic integration (coupling III-V chips to silicon photonics), MEMS packaging, and die stacking. The tool supports thermo-compression gold-gold bonding, eutectic solder bonding, and adhesive attach.
+
+## Wafer Bonders
+
+The wafer bonders in the back-end lab support both research-scale wafer bonding (SOI, MEMS encapsulation) and substrate mounting for downstream processing such as lapping.
+
+| Tool | Manufacturer | Model | Location | Bonding Type | Max Wafer | Notes |
+|------|-------------|-------|----------|-------------|-----------|-------|
+| Wafer Bonder (SUSS SB6-8E) | SUSS MicroTec | SB6-8E | Room 1111 | Direct, anodic, eutectic | Up to 8" | Also listed under Thermal Processing |
+| Wafer Bonder/Wax Mounting (Logitech WBS2) | Logitech | WBS2 | Room 1111 | Wax bonding (reversible) | Up to 4" | Substrate mounting for lapping/polishing; wax removable with solvents |
+
+<Note>
+Pre-bond surface activation using the **EVG 810 Plasma Activation** system (see Dry Etch page) significantly improves direct bond quality. Plan to activate surfaces immediately before loading into the wafer bonder — bond strength degrades if surfaces are left too long after activation.
+</Note>
+
+## Vacuum Sealer
+
+| Tool | Location | Use Case |
+|------|----------|---------|
+| Vacuum Sealer | Room 1111 | Vacuum-sealing bags for device storage, shipping, and moisture protection |
+
+The vacuum sealer is used to package finished chips and wafers in heat-sealed vacuum bags with desiccant packets for storage and shipment. This prevents oxidation and moisture uptake in finished devices before packaging.

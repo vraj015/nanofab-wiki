@@ -1,0 +1,215 @@
+---
+title: "Packaging, Dicing Saw, and Die Singulation Recipes"
+sidebarTitle: "Packaging"
+description: "Dicing saw blade selection, UV-release tape and CrystalBond wax mounting, dual-pass dicing for hard substrates, and scribe-and-break at UCSB Nanofab."
+---
+
+Die singulation — cutting your finished wafer into individual chips — is the final step before device testing and packaging. Getting it right requires choosing the correct blade for your substrate, protecting your device surface from dicing debris, mounting the wafer securely, and understanding when to use specialized techniques like dual-pass dicing for hard materials. This page covers the ADT 7100 dicing saw, CrystalBond wax mounting on the Logitech WBS7, and scribe-and-break on the Loomis LSD-155LT automated cleaver.
+
+<Tip>
+Design your chip layout with dicing streets **≥ 250 µm wide** to prevent the blade from cutting into your devices. Adding cross-shaped alignment marks at dicing street intersections makes manual alignment significantly faster and more accurate.
+</Tip>
+
+---
+
+## Dicing Saw (ADT 7100)
+
+The ADT 7100 is a semi-automated dicing saw using resin-bonded diamond blades. You program cut positions, depth, speed, and spindle RPM, then the saw executes the cuts while cooling water keeps the blade and sample temperature-controlled.
+
+### Blade Anatomy
+
+Understanding blade part numbers helps you select the right consumable for your material. Using the example **2.187-4C-9RU-3**:
+
+| Field | Value | Meaning |
+|-------|-------|---------|
+| `2.187` | 2.187 in (55.55 mm) | Outer diameter (OD) of the blade |
+| `4C` | 4 mil = 100 µm | Blade thickness — defines your kerf width |
+| `9` | 9 µm | Diamond particle size — smaller = smoother kerf |
+| `RU-3` | — | Cut quality vs. blade longevity rating |
+
+Available standard thickness codes: **2C** (50 µm kerf), **4C** (100 µm kerf), **8C** (200 µm kerf). Plan for an additional **10–30 µm** of edge clearance around the nominal kerf width to account for chipping and blade wobble.
+
+<Note>
+Narrower nickel-hubbed blades (~30 µm kerf, e.g., KnS G1440-Q5H0) are available for tight dicing streets but must be purchased by the user and require a shim for installation. Contact the tool supervisor for setup instructions.
+</Note>
+
+---
+
+### Blade Selection by Material
+
+The table below lists recommended Thermocarbon resinoid blades for all commonly diced substrates. If your material is not listed, use the Mohs hardness scale to select a blade — harder materials require larger diamond particle sizes and thicker blades.
+
+| Material | Blade P/N | Spindle Speed | Cut Speed | Mohs Hardness |
+|----------|-----------|:------------:|:---------:|:-------------:|
+| Alumina, AlN | 2.187-8C-54RU-3 | 25 kRPM | 0.5–2 mm/s | 8 |
+| Ceramic | 2.187-4C-30RU-3 | 18 kRPM | 0.5–2 mm/s | 7–9 |
+| GaAs | 2.187-4C-9RU-3 | 35 kRPM | 1–5 mm/s | 4.5 |
+| GaN (< 550 µm thick) | 2.187-4C-30RU-3 | 35 kRPM | 0.5–3 mm/s | 9 |
+| GaN (≥ 550 µm thick) | 2.187-8C-30RU-3 | 35 kRPM | 0.5–2 mm/s | 9 |
+| Glass / Fused Silica | 2.187-4C-22RU-3 | 25 kRPM | 1–5 mm/s | 5.3–6.5 |
+| Ga₂O₃ ⚠️ | 2.187-8C-54RU-3 | 18 kRPM | 0.5 mm/s | 9 |
+| InP | 2.187-4C-9RU-3 | 35 kRPM | 1–5 mm/s | 9 |
+| Quartz | 2.187-4C-30RU-3 | 25 kRPM | 1–5 mm/s | 7 |
+| Sapphire ⚠️ | 2.187-8C-54RU-3 | 18 kRPM | 0.5–2 mm/s | 9 |
+| Si (thin blade) | 2.187-2C-9RU-3 | 30 kRPM | 1–2 mm/s | 7 |
+| Si (standard) | 2.187-4C-9RU-3 | 35 kRPM | 4–10 mm/s | 7 |
+| Si on Glass | 2.187-4C-9RU-3 | 25 kRPM | 1–5 mm/s | 7 |
+| SiC | 2.187-8C-30RU-3 | 25 kRPM | 0.5–2 mm/s | 9.5 |
+| Ti | 2.187-8C-54RU-3 | 15 kRPM | 0.5–2 mm/s | 6 |
+
+⚠️ Materials marked with ⚠️ require **dual-pass dicing** — see the [Dual-Pass Dicing](#dual-pass-dicing) section below.
+
+---
+
+### Surface Protection
+
+Dicing generates coolant-suspended debris that will contaminate your device surface if it is not protected. Two methods are available:
+
+<Tabs>
+  <Tab title="Photoresist Coat (Recommended)">
+    Spin-coating a sacrificial photoresist layer is the most effective surface protection method, especially for wafers with etched topography or exposed dielectric films (where electrostatic charge causes debris to adhere strongly).
+
+    **Steps:**
+    1. Select a positive photoresist of appropriate thickness — use **≥ 2 µm** of PR to coat features that are 1.5–2.0 µm tall. SPR 220-3.0, SPR 220-7.0, or AZ4620 are common choices.
+    2. Spin-coat and soft-bake per a standard recipe (no exposure or develop required).
+    3. Dice your wafer.
+    4. Release die from UV tape (60-second UV exposure for full release; 9-second exposure for partial release when shipping).
+    5. Strip PR from each die individually using ACE/IPA squirt bottles, then N₂ dry. Individual spray-strip is preferred over bulk soak to prevent loosened particles from redepositing.
+
+    <Tip>
+    Spraying each die individually on a spin chuck (POLOS spinner at ~1500 rpm with ACE spray for ~30 s, then IPA rinse) gives the cleanest result, especially for removing CrystalBond wax from the top surface.
+    </Tip>
+  </Tab>
+  <Tab title="Blue Tape">
+    Low-tack, residue-free blue tape is a solvent-free alternative to PR coating. It is easiest to apply and remove for **larger die** (> ~5 mm square).
+
+    **Application:**
+    1. Position the wafer in front of the blue tape-roll dispenser with the tape attached to the bench surface above the wafer
+    2. Press the tape progressively from one edge to the other to avoid bubble entrapment
+    3. Trim to size
+
+    **Considerations:**
+    - Tape edges may delaminate slightly during dicing, allowing ~50–100 µm of debris accumulation at die edges — plan your device layout accordingly
+    - No solvent exposure required, which is advantageous for solvent-sensitive surfaces
+    - Manual removal from each die is required after dicing
+  </Tab>
+</Tabs>
+
+---
+
+### Mounting with UV-Release Tape
+
+The standard mounting method for the ADT 7100 is **Ultron 1042R-B UV-release tape**, dispensed by the on-tool tape dispenser. UV exposure through the tape backing releases the adhesive.
+
+| Exposure Duration | Result |
+|------------------|--------|
+| 9 seconds | Partial release (for shipping mounted die) |
+| 120 seconds | Full release (for separating individual die after dicing) |
+
+Follow the [UV Tape Mounting Standard Procedure](https://wiki.nanofab.ucsb.edu/w/index.php?title=ADT_WM-966_-_UV_Tape_Mounting_Standard_Procedure) on the wiki for detailed mounting steps.
+
+**Blade exposure:** Ensure the blade tip extends at least **0.30 mm** below the flange face; if clearance A < 0.30 mm, the flange may contact your wafer, damaging both the tool and your sample. Use the blade exposure table to select the appropriate flange diameter for your wafer thickness.
+
+| Flange Diameter | Blade Exposure (2.187" OD blade) |
+|:--------------:|:--------------------------------:|
+| 47 mm | 4.275 mm |
+| 49 mm | 3.275 mm |
+| 51 mm | 2.275 mm |
+| 52 mm | 1.775 mm |
+| 53 mm | 1.275 mm |
+
+---
+
+### Wax Mounting for Small Die
+
+If your final die size will be **< ~3 mm square**, the contact area between each die and the UV-release tape decreases rapidly once you begin cross-cuts, and small die can be ejected into the cooling water stream. In this case, mount your wafer on a silicon carrier using **CrystalBond 509 wax** for a much stronger hold.
+
+<Accordion title="CrystalBond Wax Mounting Procedure (Bay 5 Solvent Bench)">
+  1. Prepare a clean silicon carrier wafer at least ~5 mm larger on each side than your sample.
+  2. Cover the hotplate (cold) with clean tinfoil; raise temperature to **130–150 °C**.
+  3. Place the carrier, polished side up, on the hotplate and let it heat for a few minutes.
+  4. Touch the CrystalBond stick against the warm carrier; allow a puddle to form large enough to cover the full underside of your sample. Remove the stick with tweezers, avoiding wax stringers.
+  5. Place your sample face-up onto the wax puddle. Optionally press the edges/corners gently to level.
+  6. Remove the tinfoil sheet (with carrier + sample) from the hotplate; allow to cool.
+  7. Optional: spin on a POLOS chuck at ~1500–2000 rpm, spray ACE for ~30 s to remove wax from the top surface, then IPA rinse and N₂ dry.
+  8. Apply your surface protection (PR spin or blue tape) and proceed to dicing.
+
+  **After dicing:** Dissolve the wax in acetone to release die. Note that this results in a pile of small die in solvent — sort and handle carefully.
+
+  *Procedure by Demis D. John, 2022-07-04.*
+</Accordion>
+
+---
+
+### Dual-Pass Dicing
+
+For substrates with **Mohs hardness ≥ 9** and thickness **> 400 µm** (Ga₂O₃, Sapphire, thick GaN, SiC), a single full-depth pass overloads the blade and causes rapid wear or breakage. Use **dual-pass dicing** instead:
+
+**Recipe setup:**
+
+1. **Setup tab:** Enter wafer thickness (e.g., 660 µm) and tape thickness (e.g., 100 µm)
+2. **Cut tab:**
+   - Index "0": set to your desired street pitch; Index "1": set to `0`
+   - Depth Head1 "0": set to **half the wafer thickness** (e.g., 0.300 mm for 660 µm wafer)
+   - Depth Head1 "1": set to **full cut depth** (wafer + cut 20–30 µm into tape, e.g., 0.070 mm remaining)
+3. **Height check:** set to check **after every cut** — monitor blade wear closely
+
+**Validated dual-pass examples:**
+
+| Material | Thickness | Blade | Expected Kerf |
+|----------|:---------:|-------|:-------------:|
+| Ga₂O₃ | 660 µm | 2.187-8C-54RU-3 | ~225 µm |
+| Sapphire | 650 µm | 2.187-8C-54RU-3 | ~240 µm |
+
+<Warning>
+For sapphire, it is common to change the blade mid-wafer. The saw software allows blade changes without aborting the programmed cut sequence. Set your Height Check Rate to 1 or 2 cuts to track blade wear in real time. Note that 200–300 µm thin sapphire substrates can often be diced in a single pass.
+</Warning>
+
+---
+
+## Wafer Bonder (Logitech WBS7)
+
+The Logitech WBS7 is a dedicated wax-bonding station for mounting samples to silicon carrier wafers prior to dicing or lapping. It provides more controlled bonding temperature and pressure uniformity than the manual hotplate method.
+
+Two procedures are available:
+
+- **[Wax Mounting with Bulk CrystalBond Stick](https://wiki.nanofab.ucsb.edu/wiki/Logitech_WBS7_-_Procedure_for_Wax_Mounting_with_bulk_Crystalbond_Stick)** — recommended for most applications; fast and reliable
+- **[Wax Mounting with Spin-On CrystalBond](https://wiki.nanofab.ucsb.edu/wiki/Logitech_WBS7_-_Procedure_for_Wax_Mounting_with_Spin-On_Crystalbond)** — use when you need very thin, uniform wax layers (≤ 5 µm), such as for precision lapping or CMP after bonding
+
+---
+
+## Automated Wafer Cleaver (Loomis LSD-155LT)
+
+The Loomis LSD-155LT is an automated scribe-and-break tool for cleaving wafers along crystallographic planes. Scribe-and-break produces cleaner, lower-damage cleave facets than dicing for many III-V and II-VI compound semiconductors — critical for laser facet quality, for example.
+
+**How it works:**
+1. The tool scribes a shallow groove along the desired cleave line using a diamond scribing tip
+2. A controlled bending force breaks the wafer along the scribe line
+3. The process is automated and repeatable, with programmable scribe force and break force
+
+Starting recipes for most common substrate materials are documented on the [Automated Wafer Cleaver wiki page](https://wiki.nanofab.ucsb.edu/wiki/Automated_Wafer_Cleaver_(Loomis_LSD-155LT)). Contact the tool supervisor for training before your first run.
+
+<Note>
+Cleaving is most reliable along the natural cleavage planes of your substrate material. For GaAs and InP, this is the {110} family of planes. For Si, common cleave planes are {111} and {110}. Cleaving off-axis from a natural plane will produce rougher, less reproducible facets.
+</Note>
+
+---
+
+## Dicing Tips and Troubleshooting
+
+<Accordion title="Blade Wear and Breakage">
+  - Harder materials wear blades faster — increase your Height Check Rate to monitor blade exposure
+  - If the blade is overheating, verify that the cooling water jets are hitting at approximately **7–8 o'clock** on the blade and that the jet is splitting in two at impact; default water spray settings are 0.9/0.9/0.9
+  - Thicker blades (-8C) are more robust than thin blades (-2C) but produce a wider kerf — balance kerf width against blade longevity for your material
+  - It is normal and expected to change blades mid-wafer for very hard materials; the software supports mid-run blade changes without aborting the cut sequence
+</Accordion>
+
+<Accordion title="Cut Depth Accuracy">
+  The absolute cut depth accuracy of the blade tip relative to the chuck surface is only **±20 µm** or so, and varies by at least ~10 µm across the chuck area. If you need to leave a precise amount of substrate uncut (e.g., partial dicing for later cleaving), use this calibration procedure:
+
+  1. With your sample mounted, perform test cuts on the **tape only** (offset ~50 mm in Y from your sample) at progressively shallower depths in 10 µm steps until the blade just scrapes the tape surface
+  2. Note the depth at which you first see scraping — this is your "depth to hit tape"
+  3. In your recipe, add the desired remaining substrate thickness to this value (e.g., depth-to-tape = 0.060 mm + 0.070 mm remaining = 0.130 mm cut depth)
+
+  This procedure adds ~30–60 minutes but brings depth accuracy to approximately ±30 µm.
+</Accordion>

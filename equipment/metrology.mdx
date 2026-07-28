@@ -1,0 +1,115 @@
+---
+title: "Metrology and Characterization Tools at UCSB Nanofab"
+sidebarTitle: "Metrology"
+description: "Complete guide to optical microscopes, SEMs, profilometers, AFM, ellipsometers, thin-film analyzers, and electrical test tools at UCSB Nanofab."
+---
+
+Accurate, in-process characterization is what separates a successful fabrication run from a frustrating one. The UCSB Nanofab's metrology suite spans everything from quick optical inspection at a general-use microscope to sub-nanometer surface mapping with an atomic force microscope, high-resolution field-emission SEM imaging, and spectroscopic film analysis. Most metrology tools are located in Bay 4 (the main metrology bay) and the Back-End Lab (Room 1111), with additional microscopes distributed throughout the cleanroom bays for in-process inspection. Many of the general-use optical microscopes are self-train — review the Microscope Training Guide on the Wiki and contact supervisor Demis D. John at demis@ucsb.edu with any questions.
+
+<Note>
+**Image analysis software:** AmScope (free) and FIJI are available for making calibrated measurements from microscope images off-line on your own computer. Calibration files for all Nanofab microscopes are available on the NanoFiles SFTP server under *Manuals/Amscope* and via the Microscopes Wiki page.
+</Note>
+
+## Optical Microscopes
+
+### General-Use Microscopes (Self-Train)
+
+Most general-use microscopes do not require a formal training session — review the [Microscope Training Guide](https://wiki.nanofab.ucsb.edu/wiki/UCSB_NanoFab_Microscope_Training) and you can begin using them independently. All are equipped with AMScope 14 MP cameras for image capture and calibrated measurements.
+
+| Scope | Model | Location | Objectives | Features |
+|-------|-------|----------|-----------|---------|
+| Microscope #1 | Olympus BHMJL | Room 1111 | 10×, 20×, 50×, 100× | Bright/dark field; reflected + transmitted illumination; camera |
+| Microscope #2 | Nikon Optiphot 200 | Bay 2 | 5×, 10×, 20×, 50×, 100×, 150× | BF/DF; DIC/Nomarski (100×, 150×); reflected illumination; camera |
+| Microscope #3 | Nikon Eclipse L200 | Bay 6 | 5×, 10×, 20×, 50×, 100×, 150× | BF/DF; DIC; reflected illumination; camera |
+| Microscope #4 | Nikon Eclipse L200D | Bay 6 | 5×, 10×, 20×, 50×, 100×, 150× | BF/DF; DIC; reflected + transmitted illumination; camera |
+| Microscope #8 | AmScope Wide-Field Stereoscope | Bay 4 | Wide-field stereo | ~25 mm FOV; large-area overview imaging; integrated camera |
+
+<Tip>
+Use Microscope #8 (the AmScope stereoscope in Bay 4) for quick overview imaging of large samples — its 25+ mm field of view is ideal for checking dicing results, coarse alignment, or substrate-scale uniformity before moving to a high-magnification scope.
+</Tip>
+
+### Advanced Optical Microscopes (Training Required)
+
+The following microscopes require training from the supervisor before use. Contact Demis D. John to schedule training.
+
+<Warning>
+**Do NOT turn motorized objective turrets by hand.** Most advanced microscopes have motorized objective turrets — always use the electronic buttons or software controls to change objectives. Rotating by hand can damage the turret mechanism and misalign optics.
+</Warning>
+
+| Scope | Model | Location | Key Capabilities |
+|-------|-------|----------|-----------------|
+| Microscope #5 — Fluorescence | Olympus MX51 | Bay 6 | 3 fluorescence filter cubes; BF/DF; DIC; reflected + transmitted; Olympus Stream software |
+| Microscope #6 — DUV | Olympus MX61A-DUV | Bay 4 | Deep-UV 100× objective for sub-micron imaging; motorized stage; visible camera still operational |
+| Microscope #7 — Digital | Olympus DSX1000 | Bay 4 | Motorized optics; BF/DF/DIC/oblique/polarized modes; 3D height measurement; tilted imaging; offline analysis software |
+| LEXT Confocal | Olympus LEXT OLS | Bay 4 | Laser-scanning confocal; 3D topography; surface roughness; thin-film thickness (thick films); image stitching |
+
+<Note>
+The DUV camera on Microscope #6 is non-operational as of early 2022. The visible-light camera and all objectives remain fully functional. If DUV imaging is critical to your work, contact the supervisor to discuss alternatives.
+</Note>
+
+## Electron Microscopy
+
+| Tool | Model | Location | Resolution | Key Features |
+|------|-------|----------|-----------|-------------|
+| SEM 1 (JEOL IT800SHL) | JEOL IT800SHL | Bay 3 | &lt;2 nm | Field-emission SEM; Nabity NPGS e-beam lithography add-on; EDS |
+| SEM 2 (JEOL IT800SHL) | JEOL IT800SHL | Bay 3 | &lt;2 nm | Field-emission SEM; EDAX EDS for elemental analysis; high-resolution imaging |
+| SEM Sample Coater (Hummer) | Technics Hummer | Bay 3 | — | Au/Pd sputter coating for non-conductive SEM samples; prevents charging |
+
+Both SEMs are JEOL IT800SHL field-emission systems capable of high-resolution secondary and backscatter electron imaging. SEM 1 includes the Nabity NPGS pattern generation system for direct e-beam lithography on small areas. SEM 2 includes an EDAX EDS detector for elemental composition mapping.
+
+<Tip>
+If your sample is non-conductive (polymer, oxide, glass), coat it with 5–10 nm of Au/Pd in the **Hummer Sputter Coater** before SEM imaging to prevent charging artifacts. Keep the coating thin enough that it does not obscure the features you need to resolve.
+</Tip>
+
+## Topographical Metrology
+
+| Tool | Model | Location | Range | Resolution | Notes |
+|------|-------|----------|-------|-----------|-------|
+| Step Profilometer (KLA Tencor P-7) | KLA Tencor P-7 | Bay 4 | Up to 1 mm vertical | ~1 Å vertical | Contact stylus; automated mapping; wafer-scale scans |
+| Step Profilometer (DektakXT) | Bruker DektakXT | Bay 4 | Up to 6.5 mm vertical | ~1 nm | Contact stylus; stress measurement mode; film stress accessory |
+| Atomic Force Microscope (Bruker ICON) | Bruker ICON | Bay 4 | Up to ~6 µm Z | Sub-nm | Tapping and contact mode; surface roughness; nano-scale topography |
+
+The KLA Tencor P-7 is the primary tool for measuring etch depths, film thicknesses (via step height), and wafer bow. The Bruker ICON AFM provides the highest topographic resolution and is used for surface roughness analysis, grain structure imaging, and nano-scale feature characterization. The Olympus LEXT confocal microscope (listed under Optical Microscopes above) also provides non-contact 3D topographic measurement for larger features.
+
+## Thin-Film Analysis
+
+### Thickness and Optical Constants
+
+<Tabs>
+  <Tab title="Ellipsometry">
+    | Tool | Model | Location | Wavelength Range | Notes |
+    |------|-------|----------|-----------------|-------|
+    | Ellipsometer (Woollam) | J.A. Woollam VASE | Bay 4 | UV–NIR | Spectroscopic; measures n, k, and thickness simultaneously; modeling required |
+
+    The Woollam ellipsometer is the most accurate tool for simultaneously measuring film thickness and optical constants (n and k) across a broad wavelength range. It requires optical modeling (included software) and is best suited for transparent or semi-transparent films on known substrates.
+  </Tab>
+  <Tab title="Filmetrics">
+    | Tool | Model | Location | Spot Size | Notes |
+    |------|-------|----------|-----------|-------|
+    | Filmetrics F40-UV (Microscope-Mounted) | Filmetrics F40-UV | Bay 4 | &lt;100 µm | Spectroscopic reflectometer on Olympus BHMJL; small-area measurements |
+    | Filmetrics F50 (Wafer-Mapping) | Filmetrics F50 | Bay 4 | ~1 mm | Full-wafer thickness mapping; automated stage; fast uniformity checks |
+    | Filmetrics F10-RT-UVX | Filmetrics F10-RT-UVX | Bay 4 | ~5 mm | Reflection and transmission spectra; UV–NIR; optical properties extraction |
+
+    Filmetrics tools provide fast, non-destructive optical thickness measurements without the modeling complexity of ellipsometry. They are ideal for routine in-process thickness checks.
+  </Tab>
+</Tabs>
+
+## Electrical Characterization
+
+| Tool | Model | Location | Measurement | Notes |
+|------|-------|----------|------------|-------|
+| Probe Station & Curve Tracer | Various | Room 1111 | I-V, resistance, diode curves | Manual probe station with source-measure units; DC characterization |
+| Resistivity Mapper (CDE RESMAP) | CDE RESMAP | Bay 4 | Sheet resistance (4-point probe) | Automated wafer mapping; implant and diffused layer uniformity |
+| IR Thermal Microscope (QFI) | QFI InfraScope | Bay 4 | Thermal hot-spot imaging | Infrared camera for device-level thermal analysis; identifies hot spots in operating devices |
+
+## Other Characterization
+
+| Tool | Model | Location | Measurement | Notes |
+|------|-------|----------|------------|-------|
+| Film Stress (Tencor Flexus) | Tencor Flexus | Bay 4 | Wafer bow → film stress | Measures pre/post deposition wafer bow to extract film biaxial stress |
+| Particle Counter / Surfscan | KLA-Tencor Surfscan | Bay 4 | Surface particle counts | Maps particle defects on bare or processed wafers |
+| PL Setup (Custom) | Custom PL | Bay 4 | Photoluminescence spectra | Used for III-V material quality and bandgap characterization |
+
+<Tip>
+The **Tencor Flexus** film stress tool requires a bare wafer scan before deposition and a second scan after deposition to calculate the stress from the change in wafer bow. Always save your pre-deposition scan file — you cannot recover it after the fact.
+</Tip>

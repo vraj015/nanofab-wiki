@@ -1,0 +1,74 @@
+---
+title: "Vacuum Deposition Tools at the UCSB Nanofab"
+sidebarTitle: "Deposition"
+description: "Full guide to e-beam evaporators, sputter systems, PECVD, ICP-PECVD, ALD, and MVD tools available at the UCSB Nanofabrication Facility."
+---
+
+The UCSB Nanofab provides a comprehensive set of vacuum deposition tools capable of depositing metals, dielectrics, semiconductors, and specialty thin films. Physical vapor deposition (PVD) tools — including e-beam evaporators and sputter systems — are well suited for metals and lift-off processes, while chemical vapor deposition (CVD) and atomic layer deposition (ALD) tools provide conformal coverage over complex topography. Choosing the right deposition tool depends on your material, required film properties, substrate compatibility, and downstream process flow. Consult the Vacuum Deposition Recipes page on the Wiki for stocked materials and characterized process parameters, and contact the relevant tool supervisor before your first run.
+
+<Note>
+The Nanofab stocks a variety of metal evaporation and sputter targets at no additional charge. Not every metal is available — check with staff before assuming a material is in inventory. For specialty materials, advance notice is required.
+</Note>
+
+## E-Beam Evaporation
+
+Electron-beam evaporators use a focused high-energy beam to vaporize source material from a water-cooled hearth. They deliver high-purity metallic films and are the standard tool for lift-off metallization in III-V and silicon device fabrication. All five e-beam systems use cryo or turbomolecular pumping for low base pressures.
+
+| Tool | Manufacturer | Location | Max Wafer | Pockets | Key Features |
+|------|-------------|----------|-----------|---------|--------------|
+| E-Beam 1 (Sharon) | Sharon Vacuum Co. | Bay 3 | 4" (×4 pieces) | 8 | Cryopump; rotation fixture; angled evaporation |
+| E-Beam 2 (Custom) | Custom | Bay 3 | 4" | Multiple | Custom system; contact supervisor for materials |
+| E-Beam 3 (Temescal) | Temescal | Bay 3 | 4" | Multiple | Temescal e-beam source; standard metal evaporation |
+| E-Beam 4 (CHA) | CHA Industries | Bay 3 | Up to 6" | Multiple | Larger substrate capacity; contact supervisor |
+| E-Beam 5 (Plasys) | Plasys | Bay 5 | Up to 4" | Multiple | Ion-assisted deposition option available |
+
+<Warning>
+Maximum deposited film thickness is typically **1 µm** per run. Exceeding this can damage the crystal monitor and hearths. Contact the tool supervisor if your process requires thicker films — a justification is required.
+</Warning>
+
+<Tip>
+Thermal evaporators (Thermal Evap 1 and Thermal Evap 2/Solder) are also available for lower-cost metals and solder alloys. Ask staff about availability.
+</Tip>
+
+## Sputtering
+
+Sputter deposition uses a plasma to eject material from a solid target, enabling deposition of metals, oxides, nitrides, and compound materials with excellent step coverage. The Nanofab's sputter tools offer RF and DC operation, reactive sputtering, and in-situ substrate heating or biasing.
+
+| Tool | Manufacturer | Location | Configuration | Max Wafer | Key Features |
+|------|-------------|----------|--------------|-----------|--------------|
+| Sputter 3 (AJA ATC 2000-F) | AJA International | Bay 5 | Multi-target; confocal | Up to 4" | DC & RF; substrate rotation; heated stage |
+| Sputter 4 (AJA ATC 2200-V) | AJA International | Bay 5 | Multi-target; vertical | Up to 6" | DC & RF; reactive sputtering; substrate bias |
+| Sputter 5 (AJA ATC 2200-V) | AJA International | Bay 5 | Multi-target; vertical | Up to 6" | Same platform as Sputter 4; separate target set |
+| Ion Beam Deposition (Veeco NEXUS) | Veeco Instruments | Bay 5 | Ion beam; gridded source | Up to 4" | Low-energy IBD; precise stoichiometry control |
+
+<Note>
+The Veeco NEXUS Ion Beam Deposition system provides exceptional control over film stoichiometry and is often used for optical coating and piezoelectric applications. Contact the tool supervisor for available targets and process details.
+</Note>
+
+## CVD and ALD
+
+Chemical vapor deposition and atomic layer deposition tools deposit films by reacting gas-phase precursors at the substrate surface, enabling conformal coverage of high-aspect-ratio features — critical for gate dielectrics, passivation layers, and MEMS encapsulation.
+
+### Plasma-Enhanced CVD (PECVD)
+
+| Tool | Manufacturer | Location | Key Depositions | Notes |
+|------|-------------|----------|----------------|-------|
+| PECVD 1 (PlasmaTherm 790) | PlasmaTherm | Bay 5 | SiO₂, Si₃N₄, SiON, a-Si | Parallel plate; standard workhorse for dielectrics |
+| PECVD 2 (Advanced Vacuum) | Advanced Vacuum | Bay 5 | SiO₂, Si₃N₄ | Alternative PECVD; contact supervisor for recipes |
+| ICP-PECVD (Unaxis VLR) | Unaxis | Bay 7 | SiO₂, Si₃N₄, SiON | ICP source for lower-temperature deposition; also used for etch |
+
+### Atomic Layer Deposition (ALD)
+
+| Tool | Manufacturer | Location | Key Depositions | Notes |
+|------|-------------|----------|----------------|-------|
+| Oxford FlexAL ALD | Oxford Instruments | Bay 5 | Al₂O₃, HfO₂, TiO₂, ZnO | Thermal & plasma ALD; sub-nm thickness control |
+
+### Molecular Vapor Deposition (MVD)
+
+| Tool | Description | Location | Key Depositions | Notes |
+|------|-------------|----------|----------------|-------|
+| Molecular Vapor Deposition | MVD system | Bay 6 | HMDS, TFTS, other silanes | Surface functionalization and anti-stiction coatings for MEMS |
+
+<Tip>
+The Oxford FlexAL ALD is ideal for gate dielectrics, etch-stop layers, and conformal coatings on 3D structures. Thermal ALD runs can be performed below 100 °C for temperature-sensitive substrates. Contact the supervisor for precursor availability and thermal vs. plasma mode guidance.
+</Tip>

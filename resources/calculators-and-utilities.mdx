@@ -1,0 +1,227 @@
+---
+title: "Online Calculators and Utilities for Nanofab Users"
+sidebarTitle: "Calculators & Utilities"
+description: "A curated list of online calculators, material databases, image-analysis tools, CAD layout programs, and Python scripts useful for UCSB Nanofab users."
+---
+
+The UCSB Nanofab community has assembled a set of online tools, desktop programs, and Python scripts that complement everyday fabrication work — from predicting oxide growth times and looking up sputter rates to laying out photomasks and analyzing AFM scans. This page organizes those resources by category so you can find what you need quickly.
+
+## Fabrication Process Calculators
+
+These tools help you plan and verify common semiconductor fabrication processes before you step into the cleanroom.
+
+<CardGroup cols={2}>
+  <Card title="Thermal Oxide Calculator (BYU)" icon="calculator" href="https://cleanroom.byu.edu/oxidetimecalc/">
+    Estimate dry or wet oxidation times for silicon at a given temperature using the Deal–Grove model.
+  </Card>
+  <Card title="Thermal Oxide Calculator (Leland Stanford Jr.)" icon="calculator" href="http://www.lelandstanfordjunior.com/thermaloxide.html">
+    An extended Deal–Grove calculator that lets you tweak the partial pressure variable to match your experimental data. Also includes film stress, ion implant, KOH etching, and curve-fitting utilities.
+  </Card>
+  <Card title="Pressure Unit Converter" icon="arrows-left-right" href="http://www.calculatoredge.com/optical%20engg/pressure%20converter%20calc.htm">
+    Quickly convert between Torr, mbar, Pa, psi, and other pressure units common in vacuum and deposition work.
+  </Card>
+  <Card title="Mean Free Path Tables (Pfeiffer Vacuum)" icon="table" href="https://www.pfeiffer-vacuum.com/en/know-how/introduction-to-vacuum-technology/fundamentals/mean-free-path/">
+    Look up the mean free path of gas molecules as a function of pressure — essential for understanding deposition and etch regimes.
+  </Card>
+</CardGroup>
+
+## Material Parameters
+
+<CardGroup cols={2}>
+  <Card title="WebElements: Compounds" icon="flask" href="https://www.webelements.com/compounds.html">
+    Look up boiling points of compounds to assess how volatile an etch product might be in a reactive ion etch — or whether a wet etch is required instead.
+  </Card>
+  <Card title="Ioffe Institute Semiconductors" icon="microchip" href="http://www.ioffe.ru/SVA/NSM/Semicond/index.html">
+    Physical properties (bandgap, mobility, lattice constant, etc.) for a broad range of semiconductor materials.
+  </Card>
+  <Card title="Kurt J. Lesker: Material Deposition Chart" icon="chart-bar" href="https://www.lesker.com/newweb/deposition_materials/materialdepositionchart.cfm?pgid=0">
+    Useful evaporation and sputtering data for a wide variety of materials, including recommended crucibles and deposition notes.
+  </Card>
+  <Card title="Kurt J. Lesker: Sputter Rates Chart" icon="chart-line" href="https://www.lesker.com/newweb/ped/rateuniformity.cfm">
+    Sputter yield rates for common materials — a useful proxy for relative hardness and indicative of dry-etch characteristics.
+  </Card>
+</CardGroup>
+
+## Wet Etching References
+
+<CardGroup cols={2}>
+  <Card title="Transene Chemical Compatibility Chart" icon="droplet" href="http://transene.com/etch-compatibility/">
+    A table showing which Transene etchants attack (or are blocked by) common metals. Use this to verify selectivity before committing to a wet etch sequence.
+  </Card>
+  <Card title="Clawson III–V Semiconductor Etching Guide" icon="book-open" href="http://www.sciencedirect.com/science/article/pii/S0927796X00000279">
+    A comprehensive 2001 review by A.R. Clawson covering published wet etches for a wide range of III–V semiconductors and alloys. An essential reference if you are etching GaAs, InP, or related materials.
+  </Card>
+</CardGroup>
+
+## Refractive Indices
+
+Optical constants are useful for ellipsometry fitting, laser etch-endpoint monitoring, anti-reflection coating design, photonic device simulation, and optical filter design. The sources below cover a wide range of materials and wavelengths.
+
+<CardGroup cols={2}>
+  <Card title="LuxPop" icon="eye" href="http://luxpop.com/HU_v172.cgi?OpCode=73">
+    Online refractive index database and thin-film optical calculation tool.
+  </Card>
+  <Card title="RefractiveIndex.info" icon="eye" href="https://refractiveindex.info">
+    An extensive, freely searchable database of n and k values from peer-reviewed literature, covering metals, dielectrics, and semiconductors.
+  </Card>
+  <Card title="Filmetrics Refractive Index Database" icon="eye" href="https://filmetrics.com/refractive-index-database">
+    Filmetrics' online database of optical constants, complementing the Filmetrics film-thickness tools available in the lab.
+  </Card>
+  <Card title="nk.py Python Library (GitHub)" icon="code" href="https://github.com/demisjohn/nk.py">
+    Python functions that return **n** (refractive index) and **k** (extinction coefficient) for common NanoFab thin films at a specified wavelength. Ideal for scripted optical modeling and etch-monitor simulation.
+  </Card>
+</CardGroup>
+
+<Note>
+  If you use or modify **nk.py** in a publication, please consider citing the author (Demis D. John). See the [publication policy](/resources/research-and-publications) for guidance on authorship acknowledgements.
+</Note>
+
+## Image Analysis Software
+
+<CardGroup cols={2}>
+  <Card title="AmScope" icon="microscope" href="https://www.amscope.com/software-download">
+    Microscope image acquisition and measurement software. Download the **NanoFab calibration file** (containing calibrations for all NanoFab microscopes) from _Nanofiles-SFTP / Manuals / Amscope_, or directly from the wiki.
+  </Card>
+  <Card title="FIJI (ImageJ)" icon="image" href="https://fiji.sc">
+    A full-featured scientific image analysis platform. Install the **Microscope Measurement Tools plugin** for pre-configured NanoFab microscope and SEM calibrations, length measurements, particle counting, and animation export.
+  </Card>
+  <Card title="Gwyddion" icon="wave-square" href="http://gwyddion.net">
+    Free analysis software for AFM and other 3D surface data. Supports Bruker NanoScope files from the NanoFab AFM, with sophisticated leveling, slicing, roughness, and particulate-analysis functions.
+  </Card>
+  <Card title="ProfilmOnline.com" icon="globe" href="https://www.profilmonline.com">
+    Upload and share interactive 3D renders of AFM or Profilm3D scans — useful for collaborators who need to slice, flatten, or measure topography data without installing software.
+  </Card>
+</CardGroup>
+
+<Tip>
+  The FIJI Microscope Measurement Tools plugin calibrations may be out of date following microscope upgrades in 2019. Verify scale bars against a known calibration standard before relying on automated measurements.
+</Tip>
+
+## CAD Layout Tools
+
+You will need a layout editor to design photomasks and reticles. The tools below range from fully featured commercial packages to free, open-source options.
+
+<Accordion title="L-Edit (ECE Academic License, Windows Only)">
+  L-Edit is a powerful multi-layer layout program with sophisticated cell instancing and array layout that reduces file sizes and makes it easy to push changes to multiple cells at once.
+
+  - **License:** Academic only — industrial users are not eligible. Contact [help@ece.ucsb.edu](mailto:help@ece.ucsb.edu) to obtain the software.
+  - **Platform:** Windows only.
+  - A starter tutorial written by Cherry Gupta (courtesy of Prof. Sumita Pennathur) is available on the NanoFab wiki.
+</Accordion>
+
+<Accordion title="KLayout (Free, Open-Source — Windows / Mac / Linux)">
+  [KLayout](https://www.klayout.de) is a fast, free, and open-source CAD tool suitable for mask and reticle layout of any complexity. It handles very large files (gigabytes) efficiently and supports GDS, OASIS, DXF, and other formats.
+
+  **Key features:**
+  - Hierarchical cell instances, arrays, and programmable cells (PCells)
+  - DRC (design-rule check) scripting
+  - Fully scriptable with **Python** or **Ruby**
+  - Layer overlay, cell hierarchy browsing, and large-file viewing
+  - Available for Windows, macOS, and Linux
+
+  See the **KLayout Design Tips** wiki page for important guidance on making valid CAD files and setting up the program efficiently. The University of Waterloo QNFCF has produced video tutorials on KLayout available on YouTube.
+</Accordion>
+
+<Accordion title="LayoutEditor (Free — Windows / Mac / Linux)">
+  [LayoutEditor](https://layouteditor.com/) is a free editor for GDS, OASIS, and DXF files. It is scriptable with Python, Ruby, and C++, and is a good lightweight alternative when KLayout's full feature set is not needed.
+</Accordion>
+
+<Accordion title="AutoCAD (DXF Conversion Caveats)">
+  Many photomask vendors accept AutoCAD DWG files, but DWG files can only be opened in AutoCAD itself — not in KLayout or other layout programs. Although AutoCAD can export DXF, you should be aware of common conversion issues:
+
+  - **Scaling problems:** DXF has no defined units, so files may arrive at the vendor scaled by 1000× (mm vs. µm ambiguity).
+  - **Shape conversion:** AutoCAD curves, polylines, and LWLines do not always convert cleanly to the filled polygons required for mask printing.
+  - **Unclosed polygons:** DXF export can produce open or incorrectly filled shapes.
+
+  <Warning>
+    We strongly recommend using KLayout or LayoutEditor with OASIS or GDS output rather than exporting DXF from AutoCAD. If you must use DXF, validate the file carefully in a second viewer before submitting to the mask vendor.
+  </Warning>
+</Accordion>
+
+### CAD Design Tips
+
+<Accordion title="Use Cells and Instancing">
+  All major layout programs support hierarchical **Cells** (also called blocks, references, or instances). Using cells is strongly recommended because it:
+
+  - Dramatically reduces file sizes when you have many identical features.
+  - Makes it easy to update a single cell and have changes propagate everywhere it is referenced.
+  - Simplifies stepper programming, because each cell can be exposed at different positions, doses, or magnifications.
+
+  In KLayout, create a new cell with **Edit > Selection > Make Cell** — uncheck "Put Origin at…" so the new cell shares the same origin as the surrounding layout.
+</Accordion>
+
+<Accordion title="Prefer OASIS Over GDS or DXF">
+  - **OASIS** files are typically much smaller than GDS files for the same design, and they preserve layer names (not just layer numbers).
+  - **GDS** files store only layer numbers — include a clear layer map when submitting to vendors.
+  - **DXF** files frequently cause scaling and polygon-fill problems (see AutoCAD caveats above).
+  - Photomask vendors routinely handle OASIS files; most can also accept multiple files and insert them at specified coordinates.
+
+  Alternatively, use KLayout's **File > Save Session** to save the entire view (layer styles, zoom, and design) in a single portable file.
+</Accordion>
+
+<Accordion title="Handling Very Large Files">
+  If your design contains millions of identical shapes (e.g., a repeating circle array), file size can become unmanageable. Strategies to reduce size:
+
+  1. Reduce the number of vertices per shape (fewer points per circle).
+  2. Use **cell instancing** so that one polygon definition is referenced many times rather than stored repeatedly.
+  3. Export in **OASIS** format, which compresses repetitive data far better than GDS.
+  4. Photomask vendors can accept multiple separate files and composite them — provide a clear schematic showing the insertion coordinates for each file.
+</Accordion>
+
+### CAD Templates
+
+<CardGroup cols={2}>
+  <Card title="GCA Stepper Mask Template" icon="layer-group">
+    Dark-field mask plate template at 5× magnification (GDS). Insert your designs as instances scaled up by 5×. Set blades to 90/90 to block AutoStep200 DFAS openings during exposure.
+  </Card>
+  <Card title="GCA Global & Local Alignment Marks" icon="crosshairs">
+    GCA Global Alignment Mark (GDS) and two variants of the local alignment mark — standard and dotted (useful for low-contrast topography).
+  </Card>
+  <Card title="ASML Stepper Guidelines" icon="layer-group">
+    Generic stepper mask-making guidelines plus ASML-specific guidelines (restricted to trained users). Includes an example reticle CAD file and DOE reticle with stepper-programming worksheet.
+  </Card>
+  <Card title="Contact Aligner Marks" icon="crosshairs">
+    Cornell CNF contact marks (clear-polygon polarity) and male/female marks with a 0.5 µm Vernier, available in OASIS and GDS format. Includes cells for both positive and negative polarities.
+  </Card>
+</CardGroup>
+
+<Card title="MLA150 CAD Files and Templates" icon="pen-ruler" href="https://wiki.nanofab.ucsb.edu/wiki/MLA150_-_CAD_Files_and_Templates">
+  Direct-write maskless aligner templates and guidelines for the Heidelberg MLA150. See the dedicated wiki page for downloads and exposure guidelines.
+</Card>
+
+## Python Scripts
+
+These scripts are best run in the **Spyder IDE**, which is bundled with [Anaconda Python](https://www.anaconda.com/download/). All scripts are open-source and available on GitHub.
+
+<Note>
+  If you use or modify any of these scripts in a publication, please consider citing the author(s). See the [NanoFab publication policy](/resources/research-and-publications) for details.
+</Note>
+
+<CardGroup cols={2}>
+  <Card title="Keithley I-V Sweep" icon="bolt" href="https://github.com/demisjohn/Keithley-I-V-Sweep">
+    Sweep voltage and plot current vs. voltage using a Keithley SMU. Pre-installed at the Bay 4 probe station and the QFI Thermal Microscope. Requires the `pyvisa` module.
+  </Card>
+  <Card title="QFIScope Thermal Analysis" icon="temperature-half" href="https://github.com/demisjohn/QFI-Scope-Thermal-Analysis">
+    Import 2D temperature maps from the IR Thermal Microscope (QFI) and plot temperature profiles at user-specified locations. Pre-installed on the QFI instrument.
+  </Card>
+  <Card title="Laser Etch Monitor Simulation" icon="waveform" href="https://wiki.nanofab.ucsb.edu/wiki/Laser_Etch_Monitor_Simulation_in_Python">
+    Simulate your laser endpoint signal as you dry-etch through a stack of thin-film layers using an open-source electromagnetics module. Useful for predicting endpoint signal strength before running an etch.
+  </Card>
+  <Card title="nk.py — Optical Constants Library" icon="code" href="https://github.com/demisjohn/nk.py">
+    Python functions returning **n** and **k** for common NanoFab thin films at a specified wavelength. Useful in optical modeling scripts and etch-monitor simulations.
+  </Card>
+</CardGroup>
+
+## General Calculators
+
+<CardGroup cols={3}>
+  <Card title="Anaconda Python" icon="python" href="https://www.anaconda.com/download/">
+    A free, MATLAB-like Python environment with the Spyder IDE, NumPy, Matplotlib, Pandas, and many scientific libraries pre-installed. Add PyVISA for automated instrument control.
+  </Card>
+  <Card title="Octave Online" icon="calculator" href="https://www.online-utility.org/math/math_calculator.jsp">
+    A browser-based MATLAB-compatible command-line interface, powered by GNU Octave — no installation needed.
+  </Card>
+  <Card title="Wolfram Alpha" icon="sparkles" href="http://www.wolframalpha.com">
+    A versatile natural-language calculator for unit conversions, material properties, and mathematical expressions. Try queries like _"Volume of 1.5 g of silicon"_ or _"melting point of SiO2 in Fahrenheit."_
+  </Card>
+</CardGroup>

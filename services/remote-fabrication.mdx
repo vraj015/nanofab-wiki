@@ -1,0 +1,133 @@
+---
+title: "Remote Fabrication Services by NanoFab Staff"
+sidebarTitle: "Remote Fabrication"
+description: "Request staff-executed fabrication at the UCSB Nanofab: project submission, paperwork, Statement of Work requirements, and billing details."
+---
+
+If you need devices fabricated but cannot — or prefer not to — send your own staff into the cleanroom, you can request that the NanoFab Process Group perform the fabrication on your behalf. This remote service lets you ship samples or supply wafers, submit a detailed specification, and have experienced Nanofab engineers execute the processing steps for you. You work directly with **Demis D. John** and his Process Group staff throughout the engagement, from feasibility assessment through final delivery.
+
+<Warning>
+  The UCSB Nanofab is **not a foundry**. Staff fabrication is offered as a best-effort research service, not a guaranteed product. We have limited staff capacity and will only accept jobs we are confident we can successfully execute. There is **no guarantee of results**, and you will be billed for actual time and materials regardless of project outcome.
+</Warning>
+
+## How to Request Fabrication Services
+
+<Steps>
+  <Step title="Email to Assess Feasibility">
+    Send an initial inquiry to [nanofab-job-inquiry@ece.ucsb.edu](mailto:nanofab-job-inquiry@ece.ucsb.edu) describing your project. Staff will evaluate whether your process requirements are compatible with available tools and capacity, and will let you know if they can take on the work. This is also the right time to ask any technical questions before investing time in paperwork.
+  </Step>
+
+  <Step title="Receive Nanofab Staff Acceptance">
+    If staff determine the project is feasible, you will receive formal acceptance of the job. Only after acceptance should you proceed with the paperwork and Statement of Work below.
+  </Step>
+
+  <Step title="Complete Institution-Level Paperwork">
+    Depending on your institution type, different paperwork is required:
+
+    <CardGroup cols={2}>
+      <Card title="Non-UC Institutions" icon="file-contract">
+        Download and return the [UCSB Service Agreement](https://wiki.nanotech.ucsb.edu/w/images/1/1d/UCSB_Service_Agreement.pdf). This requires a **signature from your institution's authorized signatory** — typically your Business or Contracts department, not the PI or graduate student. Only one agreement is needed per institution; ask us whether your institution already has one on file.
+      </Card>
+      <Card title="UC Users" icon="circle-check">
+        The UCSB Service Agreement is **not required** for users from other UC campuses. However, you must provide a valid **Recharge Account number** in your Project Description form for internal billing purposes.
+      </Card>
+    </CardGroup>
+  </Step>
+
+  <Step title="Submit the Project Info and Description Form">
+    Download and complete the [Project Info and Description Form](https://wiki.nanotech.ucsb.edu/w/images/7/79/Nanofabrication_Facility_Project_Description.xlsx) and email it to [Demis D. John and Claudia Gutierrez](mailto:nanofab-job-inquiry@ece.ucsb.edu,claudia18@ucsb.edu?subject=Fab+Services+Project+Description). No signatures are required — this form collects project and contact information for scheduling and internal billing. A graduate student can fill it out.
+  </Step>
+
+  <Step title="Submit Your Statement of Work (SOW)">
+    Prepare and submit a Statement of Work document (see requirements below). Staff will review it with you before starting, and may refer to it to answer questions that arise during processing.
+  </Step>
+</Steps>
+
+## Statement of Work Requirements
+
+Your Statement of Work (SOW) should be a PowerPoint or Word document that clearly describes everything the Nanofab needs to execute your job. Being precise and complete in your SOW leads to better results and fewer delays.
+
+### File Naming Convention
+
+Name your SOW file with the approximate date and a version number, for example:
+
+```
+2024-08 SiO2 Dep v1.pptx
+```
+
+The date becomes your **Batch ID** and stays constant across revisions. Update only the version number (v1, v2, v3…) when you revise the document.
+
+### Required SOW Contents
+
+Your SOW must include all of the following:
+
+<CardGroup cols={2}>
+  <Card title="Sample Information" icon="flask">
+    - Number of wafers or samples to be processed
+    - Sample IDs or numbering scheme (recommended)
+    - Size and shape of each sample (e.g., "4-inch wafers" or "irregular ~1 cm pieces")
+  </Card>
+  <Card title="Processing Steps" icon="list-ol">
+    - Exact processing steps to be performed, in order
+    - Clear indication of which steps UCSB staff will perform versus steps your own staff will perform (if a split workflow)
+  </Card>
+  <Card title="Targets & Tolerances" icon="bullseye">
+    - Target values for each key step (e.g., "Deposit 500 nm of SiO2")
+    - Acceptable tolerance ranges where known (e.g., "±10%")
+    - Leave out tolerances you don't know — a "best effort" default is fine for most research work
+  </Card>
+  <Card title="Version Control" icon="code-branch">
+    - Date-based Batch ID in the filename
+    - Version number incremented with each revision
+    - Revisions keep the same Batch ID but update the version
+  </Card>
+</CardGroup>
+
+<Warning>
+  **Tight tolerances require extra calibration runs at your expense.** If you specify a tolerance significantly tighter than ±10%, staff will need to run additional calibration wafers before processing your samples. Only specify tight tolerances when they are truly required for your devices to function — unnecessary tight specs add cost and time to your job.
+</Warning>
+
+### Example Statements of Work
+
+For processes that require particularly complex or detailed instructions, the following example SOWs are available for reference:
+
+<CardGroup cols={3}>
+  <Card title="Deep Etching" icon="arrow-down" href="https://docs.google.com/presentation/d/1mx8Jxu_4v2PnNiwqXvni8I1i4NWoCFMb?rtpof=true&usp=drive_fs">
+    "2025-09-15 InP Deep Etch v1.pptx" — a basic SOW example showing the level of detail needed for ICP deep etch processes.
+  </Card>
+  <Card title="Stepper Lithography" icon="layer-group" href="https://wiki.nanofab.ucsb.edu/w/images/5/56/UCSB_ASML_DUV_Stepper_-_Programming_Worksheet.pptx">
+    UCSB ASML DUV Stepper Programming Worksheet — example SOW for stepper lithography jobs, including reticle and alignment details.
+  </Card>
+  <Card title="Dicing" icon="scissors" href="https://wiki.nanofab.ucsb.edu/w/images/e/ee/Dicing_-_Example_Dicing_Instructions_for_UC_Santa_Barbara_v2.pptx">
+    Example dicing instructions — shows how to specify die singulation parameters, street widths, and wafer maps.
+  </Card>
+</CardGroup>
+
+## Billing & Rates
+
+Fabrication services are billed at hourly rates covering both **facility and equipment use** plus **dedicated staff support time**. A rough estimate of cost and time can be provided, but note that this is an hourly service — not a fixed-price quote — so actual charges will reflect the real time and materials consumed.
+
+- Bills are sent at the **end of each month**, with payment expected as **Net 30**
+- **Credit card payments are accepted**
+- **Academic and government rates** apply only when the technical contact directing the work is at an academic or government institution with a signed service agreement in place
+
+Current rates are listed at [nanotech.ucsb.edu/services](https://www.nanotech.ucsb.edu/services).
+
+## Publications & Acknowledgements
+
+If you publish results from work performed by Nanofab staff, you are **required** to include an acknowledgement. Because staff fabrication often involves significant intellectual contribution, consider the following:
+
+<CardGroup cols={2}>
+  <Card title="Required: Facility Acknowledgement" icon="quote-left">
+    At minimum, include a line such as:
+
+    *"A portion of this work was performed in the UCSB Nanofabrication Facility, an open access laboratory."*
+  </Card>
+  <Card title="Recommended: Staff Authorship" icon="user-pen">
+    If a staff scientist contributed significant research and development effort — including thinking through fabrication methods, developing novel processes, or contributing data or images — you should seriously consider **adding them as an author** on the publication.
+  </Card>
+</CardGroup>
+
+<Tip>
+  Process knowledge gained through conversations, advice, and brainstorming sessions with staff may also constitute significant intellectual contribution worthy of authorship or acknowledgement. When in doubt, contact Lab Director Brian Thibeault to discuss.
+</Tip>

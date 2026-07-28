@@ -1,0 +1,97 @@
+{
+  "projectType": "saas",
+  "projectName": "UCSB Nanofab",
+  "projectDescription": "The UC Santa Barbara Nanofabrication Facility is an open-access cleanroom providing researchers, universities, and industry users with advanced semiconductor fabrication equipment, processes, and support services.",
+  "theme": "maple",
+  "primaryColor": "#003660",
+  "lightColor": "#0075C4",
+  "darkColor": "#001F3F",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "User Guide",
+        "groups": [
+          {
+            "group": "Getting Started",
+            "pages": [
+              "introduction",
+              "getting-started/access-and-registration",
+              "getting-started/lab-orientation",
+              "getting-started/lab-rules",
+              "getting-started/faq"
+            ]
+          },
+          {
+            "group": "Equipment",
+            "pages": [
+              "equipment/overview",
+              "equipment/lithography",
+              "equipment/deposition",
+              "equipment/dry-etch",
+              "equipment/wet-processing",
+              "equipment/thermal-processing",
+              "equipment/packaging",
+              "equipment/metrology"
+            ]
+          },
+          {
+            "group": "Recipes & Processes",
+            "pages": [
+              "recipes/lithography",
+              "recipes/deposition",
+              "recipes/dry-etching",
+              "recipes/wet-etching",
+              "recipes/packaging"
+            ]
+          },
+          {
+            "group": "Resources",
+            "pages": [
+              "resources/calculators-and-utilities",
+              "resources/process-control-data",
+              "resources/chemical-list",
+              "resources/research-and-publications"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Services",
+        "groups": [
+          {
+            "group": "Access & Rates",
+            "pages": [
+              "services/overview",
+              "services/ucsb-researchers",
+              "services/external-users",
+              "services/remote-fabrication"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Open-access cleanroom for UCSB, UC, and external industry/academic users",
+    "Full photolithography suite (contact aligners, DUV steppers, maskless aligners, e-beam)",
+    "Vacuum deposition (e-beam evaporation, sputtering, ALD, PECVD, ICP-PECVD)",
+    "Dry etch tools (RIE, ICP-RIE, deep silicon etcher, ion mill, XeF2, vapor HF)",
+    "Wet processing benches (solvent, spin coat, develop, HF/TMAH, plating)",
+    "Thermal processing (RTP, tube furnaces, wafer bonder)",
+    "Packaging tools (dicing saw, wafer cleaver, flip-chip bonder)",
+    "Metrology suite (SEM, AFM, ellipsometer, profilometers, optical microscopes)",
+    "Remote fabrication services by NanoFab Process Group staff",
+    "SignupMonkey equipment scheduling system",
+    "Nanofiles SFTP for data transfer",
+    "Process control data and standardized recipes"
+  ],
+  "publicApiSurface": [
+    "SignupMonkey equipment scheduling: http://signupmonkey.ece.ucsb.edu",
+    "Nanofiles SFTP file transfer server",
+    "Remote fabrication request: nanofab-job-inquiry@ece.ucsb.edu",
+    "General contact: nanofab@ece.ucsb.edu",
+    "Lab Director: Brian Thibeault",
+    "Emergency on-call: (805) 451-0509",
+    "Global email list: cleanroom@ece.ucsb.edu"
+  ]
+}

@@ -1,0 +1,154 @@
+---
+title: "Wet Etching, HF Processing, and Bench Chemical Safety"
+sidebarTitle: "Wet Etching"
+description: "Wet etch processes at the UCSB Nanofab: acid and base etching, HF/TMAH, solvent cleaning, CMP, and essential chemical safety requirements for bench work."
+---
+
+Wet chemical processing remains one of the most versatile and widely used process categories in the Nanofab. Acid and base etching, HF-based oxide removal, solvent cleaning, and chemical-mechanical planarization (CMP) are all performed at dedicated wet benches throughout the facility. This page describes the available etch systems and benches, points you to rate references and calculators, and outlines the safety requirements you must follow whenever you work with wet chemistry.
+
+<Warning>
+**Always wear full PPE for wet chemical work.** At minimum: chemical-splash goggles (or full face shield where required), acid-resistant gloves appropriate for the specific chemical, lab coat, and closed-toe shoes. Check the SDS/MSDS for every chemical before use. Contact the Lab Director before introducing any chemical not already stocked in the Nanofab.
+</Warning>
+
+---
+
+## Wet Etch Benches
+
+The Nanofab operates several dedicated wet benches, each plumbed and ventilated for specific chemical families. You must be trained and qualified on each bench before use.
+
+<Tabs>
+  <Tab title="Acid Benches (General)">
+    ### General Toxic/Corrosive Acid Benches
+
+    These benches handle the broadest range of aqueous acid chemistries including:
+
+    - **H₂SO₄ / H₂O₂ / H₂O** (Piranha) for organic removal and surface activation
+    - **HCl / H₂O₂ / H₂O** (RCA SC-2) for metal ion removal
+    - **H₃PO₄** for aluminum etching
+    - **HNO₃-based** mixtures for various metal etches
+    - **Buffered oxide etch (BOE / BHF)** — note that concentrated HF processes have a dedicated bench; see below
+
+    Acid benches include a DI water overflow rinse station, N₂ gun, and spin-rinse-dryer (SRD) or manual rinse tanks. Always pour acid into water (never water into concentrated acid) and allow concentrated solutions to cool before immersing samples.
+
+    <Tip>
+    If you are experiencing photoresist adhesion failure (lifting) in BHF, refer to the [HMDS Adhesion Promotion](https://wiki.nanofab.ucsb.edu/wiki/Photolithography_-_Improving_Adhesion_Photoresist_Adhesion) process — BHF attacks the PR/substrate interface aggressively.
+    </Tip>
+  </Tab>
+  <Tab title="HF / TMAH Bench">
+    ### HF and TMAH Bench
+
+    This bench is designated for processes involving concentrated **hydrofluoric acid (HF)** and **tetramethylammonium hydroxide (TMAH)**. Both chemicals present serious health hazards requiring enhanced PPE.
+
+    **Mandatory PPE at this bench:**
+    - **TRIonic gloves** (double-glove with inner nitrile) — required for all HF work
+    - **Full face shield** (in addition to chemical splash goggles)
+    - Acid apron
+
+    <Warning>
+    **TRIonic gloves must NOT be worn while walking between bays or anywhere outside the HF/TMAH bench area.** Remove them before leaving the bench. TRIonic gloves are not rated for general chemical handling and their bulk increases the risk of accidents when moving through the facility.
+    </Warning>
+
+    **HF processes performed here:**
+    - Concentrated HF (49%) for rapid oxide removal
+    - Dilute HF (e.g., 1:10, 1:50 in DI) for controlled thermal oxide etch
+    - BHF / BOE when higher selectivity or pH buffering is needed (also available at general acid benches)
+    - HF vapor (see uETCH tool) as an alternative for release etches on fragile structures
+
+    **TMAH processes:**
+    - Anisotropic silicon etching — TMAH etches Si along {111} planes, enabling V-groove and membrane structures
+    - Typical concentrations: 5–25 wt% in DI water at 60–90 °C
+    - TMAH is CMOS-compatible (no alkali metal ions) unlike KOH
+
+    **KOH etching:**
+    - KOH solutions are also available for anisotropic Si etching; KOH is not CMOS-compatible (K⁺ contamination)
+    - Typical: 20–40 wt% KOH, 60–80 °C
+
+    Etch rate references for both TMAH and KOH on Si {100}, {110}, and {111} planes as a function of concentration and temperature are available on the **Calculators + Utilities** page of the wiki.
+  </Tab>
+  <Tab title="Solvent Benches">
+    ### Solvent Cleaning Benches
+
+    Solvent benches handle organic solvents for photoresist strip, surface cleaning, and material dissolution. Multiple bays are available throughout the facility.
+
+    **Common processes:**
+    - **Acetone (ACE)** soak or spray: dissolves most positive photoresists and many adhesives; use as a first step in PR strip
+    - **Isopropanol (IPA)** rinse: follow acetone soak to remove dissolved PR and residual acetone; less aggressive
+    - **AZ NMP** (N-methyl-2-pyrrolidone): heated soak (~80 °C) for stubborn crosslinked resists, post-etch residues, or lift-off of thick PR — replaces legacy Microposit 1165
+    - **AZ300T**: alkaline stripper for positive resists after hard bake or O₂ plasma exposure
+    - **Remover PG**: SU-8 stripper
+    - **DS2100**: BCB developer/solvent
+
+    **General solvent bench procedure:**
+    1. Soak in acetone (room temperature or heated, depending on resist) until PR visually dissolves
+    2. Rinse in IPA while still submerged in ACE (to prevent redeposition of dissolved PR on sample surface)
+    3. N₂ blow-dry immediately — do not allow IPA to dry on sample surface
+
+    <Note>
+    For lift-off, use ACE/IPA squirt bottles on each die individually rather than a bulk soak. This prevents loosened particles from re-adhering to freshly exposed film surfaces.
+    </Note>
+
+    CrystalBond wax removal: heat sample to 130–150 °C on a hotplate, transfer to ACE soak. For complete removal, follow with IPA rinse and inspect under a microscope.
+  </Tab>
+</Tabs>
+
+---
+
+## Wet Etch Rate References
+
+Specific etch rates, selectivities, and chemical compatibility information for a wide range of materials and etchants are consolidated in two resources:
+
+- **Calculators + Utilities wiki page** — contains interactive etch rate tables and calculators for common chemistries (HF, BHF, H₃PO₄, KOH, TMAH, H₂SO₄:H₂O₂, etc.) as a function of concentration and temperature.
+- **Transene Chemical Compatibility Chart** — manufacturer's reference for metal etchants (Au, Al, Cr, Ni etchants etc.) stocked or available through Transene Company.
+- **Clawson III-V Etching Guide** — comprehensive reference for GaAs, InP, GaN, and related compound semiconductor wet etch systems, including etch rates, surface morphology, and selectivity data.
+
+<Tip>
+Wet etch rates are highly sensitive to solution age, temperature, agitation, and the crystallographic orientation of your substrate. Always run a test etch on a monitor sample before etching your device wafer, and measure the rate in your actual conditions.
+</Tip>
+
+---
+
+## Chemical Mechanical Polishing (CMP)
+
+The Nanofab operates a **Logitech CMP** system for planarizing dielectric and semiconductor films.
+
+CMP is used for:
+- Planarizing thick PECVD or TEOS oxide after gap-fill to achieve a flat surface for subsequent lithography
+- Thinning silicon-on-insulator (SOI) device layers
+- Removing metal overburden after via or trench fill (damascene processes)
+- Reducing surface roughness after deep dry etching
+
+**Process overview:**
+1. Mount your wafer on a polishing head using a backing film and apply controlled down-force
+2. Select the appropriate slurry (SiO₂ slurry for oxide CMP; alumina-based for harder materials) and polishing pad
+3. Set head speed, platen speed, and polishing time; use a test wafer to calibrate removal rate before your device wafer
+4. Post-CMP clean: brush clean + DI rinse + spin-dry to remove slurry particles
+
+Contact the tool supervisor for current slurry inventory and pad conditioning status before scheduling a CMP run.
+
+---
+
+## Chemical Safety Summary
+
+<Accordion title="General PPE Requirements">
+  - **Goggles** at minimum for all wet chemical work; full face shield required at HF/TMAH bench and when working with concentrated acids
+  - **Gloves**: nitrile for general organics and dilute acids; thicker neoprene or butyl rubber for concentrated acids; **TRIonic** for HF (at HF bench only)
+  - **Lab coat** (not cloth jacket) — closed-toe shoes mandatory
+  - Review the SDS/MSDS for every chemical before first use. SDS binders are posted at each bench.
+</Accordion>
+
+<Accordion title="Introducing New Chemicals">
+  You must receive approval from the **Lab Director** before bringing any chemical into the Nanofab that is not already on the approved chemical inventory. This process involves:
+
+  1. Submitting the SDS to the Lab Director and EH&S
+  2. Confirming compatibility with existing bench plumbing, neutralization systems, and waste streams
+  3. Completing any required supplemental training
+
+  Do not bring unapproved chemicals into the facility under any circumstances.
+</Accordion>
+
+<Accordion title="Spill Response">
+  - Small HF spills: apply calcium gluconate gel to affected skin immediately and seek medical attention — HF can cause deep tissue damage with delayed onset of pain
+  - Acid spills: neutralize with sodium bicarbonate (NaHCO₃) powder available at each bench, then mop with DI water
+  - Solvent spills: absorb with spill pads; avoid ignition sources
+  - All spills must be reported to the Lab Director and logged in the facility incident system
+</Accordion>

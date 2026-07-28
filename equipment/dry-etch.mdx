@@ -1,0 +1,74 @@
+---
+title: "Dry Etch Tools at the UCSB Nanofab"
+sidebarTitle: "Dry Etch"
+description: "Full guide to RIE, ICP-RIE, deep silicon etch, ion milling, plasma cleaning, XeF₂, vapor HF, and etch monitoring tools at the UCSB Nanofab."
+---
+
+Dry etching uses plasma chemistry, physical ion bombardment, or reactive gas-phase species to remove material with directional control that wet chemistry cannot achieve. The UCSB Nanofab operates a broad range of dry etch tools — from simple parallel-plate RIE for light etching and surface preparation to high-density ICP-RIE systems for deep, anisotropic features in III-V semiconductors, silicon, and dielectrics. Selecting the right tool involves matching the process chemistry to your material, considering etch selectivity to mask and underlying layers, and understanding the aspect ratio of your features. Refer to the Dry Etching Recipes and ICP Etching Recipes pages on the Wiki for characterized process data and parameter sweeps.
+
+<Note>
+Many etch tools are dedicated to specific chemistries or material families (e.g., III-V vs. silicon) to prevent cross-contamination. Confirm with the tool supervisor that your material and process chemistry are approved for that system before scheduling a run.
+</Note>
+
+## Reactive Ion Etching (RIE)
+
+Standard RIE tools use a capacitively coupled parallel-plate plasma to provide a mix of chemical and physical etching. They are well suited for photoresist descum, light dielectric etching, and processes where high plasma density is not required.
+
+| Tool | Manufacturer | Location | Chemistries | Max Wafer | Notes |
+|------|-------------|----------|------------|-----------|-------|
+| RIE 2 (MRC) | MRC | Bay 2 | O₂, CF₄, SF₆, Ar, CHF₃ | 4" | Workhorse RIE; broad material compatibility |
+| RIE 5 (PlasmaTherm) | PlasmaTherm | Bay 7 | O₂, CF₄, SF₆, CHF₃, Ar | 4"–6" | Larger chamber; additional gas options |
+
+## ICP-RIE
+
+Inductively coupled plasma RIE systems decouple the ion density from the bias voltage, giving you independent control of ion flux and ion energy. This enables high-rate, anisotropic etches with excellent selectivity and smooth sidewalls — essential for photonic waveguides, MEMS, and III-V device fabrication.
+
+| Tool | Manufacturer | Location | Chemistries | Max Wafer | Notes |
+|------|-------------|----------|------------|-----------|-------|
+| ICP Etch 2 (Panasonic E626I) | Panasonic | Bay 7 | Cl₂, BCl₃, SiCl₄, Ar | 4" | III-V chlorine chemistry; GaAs, InP, AlGaAs |
+| Oxford PlasmaPro 100 Cobra | Oxford Instruments | Bay 7 | Cl₂, BCl₃, SF₆, C₄F₈, O₂, Ar | Up to 6" | Versatile ICP; Si, III-V, dielectrics; good profile control |
+| Fluorine ICP (PlasmaTherm SLR) | PlasmaTherm | Bay 7 | SF₆, C₄F₈, CF₄, O₂, Ar | Up to 6" | Fluorine-based chemistry; SiO₂, Si₃N₄, Si |
+
+## Deep Silicon Etcher (DRIE)
+
+| Tool | Manufacturer | Location | Process | Max Wafer | Notes |
+|------|-------------|----------|---------|-----------|-------|
+| PlasmaTherm DSEIII | PlasmaTherm | Bay 7 | Bosch DRIE (SF₆/C₄F₈) | Up to 6" | Deep silicon etch; high aspect ratio; through-wafer via capable |
+
+<Warning>
+The DSEIII is exclusively for silicon and silicon-compatible substrates. Do not load III-V wafers or metallic substrates without explicit supervisor approval. Bosch process creates scalloped sidewalls — account for this in your design if smooth walls are required.
+</Warning>
+
+## Ion Milling
+
+Ion milling removes material by physical sputtering with an accelerated inert-gas ion beam, offering material-independent etching — valuable for patterning metals and hard materials that are difficult to etch chemically.
+
+| Tool | Manufacturer | Location | Ion Source | Max Sample | Notes |
+|------|-------------|----------|-----------|-----------|-------|
+| CAIBE (Oxford Ion Mill) | Oxford Instruments | Bay 3 | Ar⁺ ion beam; chemically assisted | 3"–4" | End-point detection; reactive gas injection option |
+| Raith Velion FIB | Raith | Dedicated bay | 30 keV Ga⁺ | Small chips | Sub-10 nm milling; TEM cross-sections; also direct-write litho |
+
+## Plasma Cleaning and Ashing
+
+Plasma clean and ash tools use oxygen or argon plasmas to remove organic residues, strip photoresist, and activate surfaces for bonding. They are lower-powered than etch tools and optimized for cleaning rather than material removal.
+
+| Tool | Manufacturer | Location | Process Gas | Max Wafer | Notes |
+|------|-------------|----------|------------|-----------|-------|
+| YES EcoClean Plasma Clean | YES (Yield Engineering Systems) | Bay 6 | O₂, N₂/H₂ | Up to 8" | Pre-bond surface activation; organic residue removal |
+| Technics PEII Ashers | Technics | Bay 2 | O₂ | Up to 4" | Multiple units; resist strip and clean |
+| EVG 810 Plasma Activation | EVG | Back-End Lab | O₂, N₂, Ar | Up to 8" | Wafer-bonding surface activation; pairs with wafer bonders |
+
+## Other Dry Etching
+
+The Nanofab also maintains several specialty dry-etch tools for isotropic etching, oxide removal, and surface cleaning that complement the plasma-based systems.
+
+| Tool | Manufacturer | Process | Key Use Cases | Notes |
+|------|-------------|---------|--------------|-------|
+| XeF2 Xetch | XACTIX | Isotropic Si etch (XeF₂ vapor) | MEMS release; isotropic silicon removal; no plasma damage | Highly selective to SiO₂, metals, and photoresist |
+| Vapor HF Etch | Custom / Primaxx | Isotropic SiO₂ etch (HF vapor) | Sacrificial oxide removal; MEMS release; pre-bond oxide strip | Anhydrous; avoids stiction from liquid HF |
+| UV Ozone Reactor | Custom | UV/O₃ oxidation and cleaning | Organic removal; hydrophilic surface prep; photoresist descum | Gentle, damage-free surface cleaning |
+| Laser Etch Monitoring | Custom | Endpoint detection (reflectometry) | In-situ etch endpoint on RIE/ICP tools | Optical emission spectroscopy and RGA also available |
+
+<Tip>
+Use the **Laser Etch Monitoring** system during RIE and ICP runs to detect endpoint in real time and avoid over-etching into underlying layers. Optical emission spectroscopy (OES) and residual gas analysis (RGA) are additional endpoint tools available on select systems — ask the tool supervisor for setup guidance.
+</Tip>

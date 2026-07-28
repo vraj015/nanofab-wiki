@@ -1,0 +1,256 @@
+---
+title: "Thin-Film Deposition Recipes: PECVD and Sputtering"
+sidebarTitle: "Deposition"
+description: "PECVD and sputter deposition recipes at UCSB Nanofab covering SiO2, SiN, low-stress nitride, amorphous silicon, metals, and optical dielectric stacks."
+---
+
+The Nanofab offers multiple thin-film deposition platforms suited to different material systems, temperature budgets, and film-quality requirements. This page covers plasma-enhanced CVD (PECVD) — for silicon-based dielectrics at low substrate temperatures — and physical vapor deposition by sputtering and ion-beam deposition (IBD) for metals and optical-quality dielectric stacks. All rates and film properties listed here are **starting points**; process control data are published on the linked Google Sheets and you should calibrate your own run before critical depositions.
+
+<Note>
+Deposition rates shift over time as chamber walls season, targets erode, and gas flows change. Always check the current process control plots before writing a recipe, and run a calibration sample if your application requires tight thickness tolerance (< ±5%).
+</Note>
+
+---
+
+## PECVD Deposition
+
+Plasma-enhanced CVD deposits silicon dioxide, silicon nitride, low-stress nitride, and amorphous silicon at substrate temperatures ranging from 150 °C to 300 °C — well below the temperatures required for LPCVD. This makes PECVD compatible with processed wafers that already contain metals or other temperature-sensitive features.
+
+<Tabs>
+  <Tab title="PECVD 1 (PlasmaTherm 790)">
+    PECVD 1 is a parallel-plate PlasmaTherm 790 system. After every deposition you are responsible for running the CF₄/O₂ in-situ plasma clean to prevent particle buildup.
+
+    ### Available Films
+
+    **SiO₂**
+    - Recipe: [SiO₂ PECVD 1 Standard Recipe](https://docs.google.com/spreadsheets/d/1wloq6HJw5RQIvmeKcBn3xvE_917R6jF_K-btCHjsiIM/edit)
+    - Process control data: dep rate, stress, refractive index, particle count — available on the [PECVD 1 Control Plots](https://docs.google.com/spreadsheets/d/1fTDNXxpf4tgNYLIEs_jvehG1KvtXqqTRDBI7sHNAVvo/edit)
+
+    **Si₃N₄**
+    - Recipe: [Si₃N₄ PECVD 1 Standard Recipe](https://docs.google.com/spreadsheets/d/1DGU745SeunYz4sLs1LpGKbtOYX-tQyBHEvVYcMxHRKE/edit)
+    - Process control data on same control plots sheet (SiN tab)
+
+    **Low-Stress Si₃N₄**
+    - Recipe available on wiki (PDF): stress tunable from tensile to compressive by varying N₂ flow
+    - Refractive index remains relatively constant while stress varies continuously — useful for stress-engineered membranes
+
+    **SiOxNy**
+    - Recipe: [SiOxNy Standard Recipe (PDF)](https://wiki.nanotech.ucsb.edu/wiki/images/2/24/New_PECVD1-LS_SION-recipe_2014_LS_SION_recipe.pdf)
+    - Refractive index tuneable between SiO₂ and Si₃N₄ values
+
+    ### Cleaning Procedure (PECVD 1)
+
+    Run the **"CF4/O2 Clean"** recipe after every deposition. The recipe prompts you for the cleaning time — you do not need to edit the recipe. Required cleaning times:
+
+    | Film Deposited | Clean Time |
+    |---------------|-----------|
+    | SiO₂ | 1 min clean per 1 min deposition |
+    | Si₃N₄ | 1 min clean per 7 min deposition |
+    | SiOxNy | Same as SiO₂ |
+    | a-Si | Same as Si₃N₄ |
+
+    **Two-step clean:** (1) Wet wipe chamber sidewalls with a cleanroom wipe dampened with DI water, then repeat with IPA; (2) Run the CF₄/O₂ plasma clean recipe.
+  </Tab>
+  <Tab title="PECVD 2 (Advanced Vacuum)">
+    PECVD 2 is an Advanced Vacuum system with a larger chamber and a separate showerhead that you should **not** wipe during wet cleaning.
+
+    ### Available Films
+
+    **SiO₂ — "STD SiO2 v2"**
+    - Deposition rate at 150 °C: **35 nm/min**
+    - Current recipe: [STD SiO2 v2](https://docs.google.com/spreadsheets/d/1cYK-k669vf8YO2q2YCGa3gTdaDI3I3M-a9KR5RDlZWY/edit)
+    - Process control data: [PECVD 2 Control Plots](https://docs.google.com/spreadsheets/d/1iSW1eAAg824y9PYYLG9aiaw53PEJ-f9ofylpVlCDq9Y/edit)
+
+    **Si₃N₄ — "STD Si3N4 v3"**
+    - Current recipe: [STD Si3N4 v3](https://docs.google.com/spreadsheets/d/1JBXEfRGemFJK81RkHfxS0cTucb3viUL7hMGzmKRD5uU/edit)
+
+    **Low-Stress Si₃N₄ — "STD LS-Si3N4 v4"**
+    - Target stress: < ±100 MPa
+    - Current recipe: [STD LS-Si3N4 v4](https://docs.google.com/spreadsheets/d/19VQ6ytYbZ5SsAiXzgWqwlyJUqgjWb8x_eyv7L8DvtwM/edit)
+
+    **Low-Stress Si₃N₄ — "STD LS-Si3N4 3xTime v1"**
+    - Each compressive/tensile layer is 3× longer than in the standard recipe, making ignition delays due to RF grounding strap erosion less impactful over months of use
+    - Recipe: [STD LS-Si3N4 3xTime v1](https://docs.google.com/spreadsheets/d/1OQp_sux5YEgpcyH3sf0JCwTOhvoi_LSYKOUMRR4Umh4)
+    - Recommended for long-term process stability
+
+    **Amorphous Silicon (a-Si)**
+    - Recipe and process: [a-Si Recipe and Dep Process (2025)](https://wiki.nanofab.ucsb.edu/wiki/PECVD-2_-_a-Si_Recipe_and_Dep_process_(2025))
+    - Maximum deposition in one run: **60 min** before a mandatory chamber clean
+
+    ### Cleaning Procedure (PECVD 2)
+
+    If total time (seasoning + deposition) exceeds **29 minutes**, perform a wet clean of the upper chamber lid before the plasma clean.
+
+    | Film Deposited | Plasma Clean Time |
+    |---------------|-----------------|
+    | SiO₂ | 1 min per 1 min deposition |
+    | Si₃N₄ | 1 min per 7 min deposition |
+    | a-Si | 2 min per 1 min deposition |
+    | All other films | If > 29 min total: wet clean upper lid with DI then IPA, then run plasma clean |
+
+    Wet clean: DI water wipe, then IPA wipe on chamber sidewalls and portholes. **Do not clean the showerhead.**
+  </Tab>
+  <Tab title="ICP-PECVD (Unaxis VLR)">
+    The Unaxis VLR is an inductively coupled PECVD system that operates at **250 °C** and produces high-quality, dense films suitable for optical waveguide applications. All recipes are staff-supplied — contact the tool supervisor to request a new recipe.
+
+    <Note>
+    The Unaxis VLR currently has **deuterated silane (SiD4)** installed in place of the standard SiH₄. SiD4 produces films with significantly lower optical absorption in the **near-infrared** (1300–1600 nm telecom band) due to shifted Si–D vibrational absorption bands compared to Si–H. This makes the tool particularly valuable for photonic integrated circuit fabrication. SiD4 is more costly than SiH₄; its use is most justified for optical applications.
+    </Note>
+
+    ### Available Films
+
+    **SiO₂ Low Deposition Rate (LDR) at 250 °C**
+    - Recipe: "SiO₂ LDR250C-new May 2024"
+    - Lower rate → better film density and step coverage
+    - Maximum single deposition thickness: **800 nm** (must clean/season before depositing more)
+
+    **SiO₂ High Deposition Rate (HDR) at 250 °C**
+    - Recipe: "SiO₂ HDR250C-new May 2024"
+    - Higher throughput for thicker films
+
+    **Gap-Fill SiO₂**
+    - Designed by Warren Jin; fills ~1:1 and ~1:2 aspect-ratio gaps (waveguides, optical gratings) **void-free**
+    - Uses 400 W RF bias to suppress corner buildup
+    - Category: `SiO₂ GapFill - Std.` / Flow: `SiO₂ GapFill 250C` / Dep rate: ~100 nm/min
+
+    <Warning>
+    **Contact the tool supervisor before running the Gap-Fill recipe.** This recipe causes accelerated chamber coating and must often be scheduled to avoid disrupting other users' runs.
+    </Warning>
+
+    **Si₃N₄ at 250 °C**
+    - Recipe: "SiN 250C-new May 2024"
+    - High-density stoichiometric nitride; note near-IR absorption is reduced by the SiD4 source
+
+    **Low-Stress Si₃N₄ at 250 °C**
+    - Recipe: "SiN Low Stress 250C-new May 2024"
+
+    ### Recipe Notes
+
+    - RF1 = Bias power; RF2 = ICP source power
+    - All recipes begin with an Ar pre-clean step at 0 W bias to improve film nucleation/adhesion
+    - Chamber clean rates: SiN etches at ~20 nm/min; SiO₂ etches at ~40 nm/min in the post-deposition clean recipe
+
+    ### Seasoning Procedure
+
+    Before any product deposition you must season the chamber walls with ~200 nm of the same film you plan to deposit. Edit the time in the **"SiO₂ Seasoning - Std"** or **"SiN Seasoning - Std"** recipe — only the time field may be changed.
+  </Tab>
+</Tabs>
+
+---
+
+## Sputter Deposition
+
+Magnetron sputtering deposits metals and compound dielectrics at or near room temperature with excellent adhesion and tunable stress. The Nanofab operates three AJA sputtering systems (Sputter 3, 4, and 5) and the Veeco NEXUS ion-beam deposition (IBD) system.
+
+<Note>
+All sputter recipe tables give **starting-point parameters** from historical Nanofab data. Run a calibration sample before any critical deposition. For plasma ignition failures, try increasing chamber pressure during the ignition step (e.g., 10–30 mTorr), then ramp down to process pressure — the plasma will stay lit once established.
+</Note>
+
+<Tabs>
+  <Tab title="Sputter 3 (AJA ATC 2000-F)">
+    Sputter 3 is a confocal multi-gun AJA ATC 2000-F capable of DC and RF sputtering with reactive gas (N₂, O₂). Check the [SignupMonkey page](https://signupmonkey.ece.ucsb.edu/cgi-bin/users/browse.cgi?tool_ID=20) for currently installed targets before scheduling.
+
+    | Material | P (mTorr) | Power (W) | Sub Bias | Ar (sccm) | Rate (nm/min) | Notes |
+    |----------|:---------:|:---------:|:--------:|:---------:|:-------------:|-------|
+    | Al₂O₃ | 3 | 200 RF | off | 30 | 5.3 | +1.5 sccm O₂; n ≈ 1.648 |
+    | Co | 10 | 200 DC | 0 | 25 | 2.3 | |
+    | Cr | 5 | 200 DC | 0 | 25 | 6.8 | |
+    | Cu | 5 | 150 DC | 0 | 15 | 8.0 | |
+    | Mo | 3 | 200 DC | 0 | 25 | 13.2 | |
+    | Ni | 3 | 200 DC | 0 | 25 | 9.4 | Multiple power/height variants available |
+    | Pt | 3 | 50 DC | 0 | 25 | 2.9 | |
+    | SiN | 3 | 200–250 RF | 10 | 25 | 1.6–2.1 | +2.5–3 sccm N₂; n ≈ 1.99–2.06 |
+    | SiO₂ | 3 | 200–250 RF | 10 | 25 | 2.6–4.3 | +2.5–5 sccm O₂; n ≈ 1.45–1.49 |
+    | Ta | 5 | 75–150 DC | 0 | 25 | 5.0–9.5 | |
+    | Ti | 3 | 100 DC | 0 | 25 | 1.3 | |
+    | TiW (4 wt% Ti) | 4.5 | 300 DC (co-sputter) | 0 | 25 | 16 | Stress −60 to +140 MPa; ρ ≈ 55 µΩ·cm |
+    | W | 4.5 | 300 DC | 0 | 25 | 16 | Stress −650 to +50 MPa; ρ ≈ 20 µΩ·cm |
+    | Au | — | — | — | — | — | See tool supervisor for current Au target status |
+
+    <Tip>
+    For **TiW co-sputtering**, both a TiW (10% Ti) target and a pure W target are run simultaneously. Refer to the [TiW Co-Sputter Recipe PDF](https://wiki.nanofab.ucsb.edu/w/images/7/77/TiW_Film_by_DC_Co-Sputtering_in_Sputter3.pdf) for exact power splits and process details.
+    </Tip>
+  </Tab>
+  <Tab title="Sputter 4 (AJA ATC 2200-V)">
+    Sputter 4 is an AJA ATC 2200-V with vertical substrate orientation. Check the [SignupMonkey page](https://signupmonkey.ece.ucsb.edu/cgi-bin/users/browse.cgi?tool_ID=21) for installed targets.
+
+    | Material | P (mTorr) | Power (W) | T (°C) | Ar (sccm) | Rate (nm/min) | Notes |
+    |----------|:---------:|:---------:|:------:|:---------:|:-------------:|-------|
+    | Al | 5 | 200 | 20 | 45 | 4.4 | |
+    | Al₂O₃ | 3 | 200 RF | 20 | 30 | 5.1 | +1.5 sccm O₂; n ≈ 1.642 |
+    | Au | 5 | 200 | 20 | 45 | 17.7 | |
+    | Au | 10 | 200 | 20 | 45 | 35.5 | 200 W max for Au target |
+    | Cu | 5 | 150 | 20 | 30 | 6.7 | |
+    | Nb | 4 | 250 | 20 | 30 | 7.5 | |
+    | Pt | 5 | 200 | 20 | 45 | 7.4 | |
+    | Ru | 3 | 200 | — | 45 | ~10 | Useful as SiO₂ etch hard mask |
+    | Ti | 10 | 200 | 20 | 45 | 2.3 | |
+    | TiN | 3 | 150 | 20 | 48.25 | 2.0 | +1.75 sccm N₂; ρ ≈ 60 µΩ·cm |
+    | TiO₂ | 3 | 250 RF | 20 | 45 | 4.3 | +3 sccm O₂ |
+    | TiW | 4.5 | 200–300 | 20–75 | 45 | 4.7–9.5 | Stress ±150 MPa; ρ ≈ 60 µΩ·cm |
+    | W | 3 | 300 | 50 | 45 | 11.5 | Stress ±150 MPa; ρ ≈ 11 µΩ·cm |
+
+    Al₂O₃ Cauchy refractive index fit (190–1700 nm): A = 1.626, B = 5.980×10⁻³, C = 1.622×10⁻⁴.
+  </Tab>
+  <Tab title="Sputter 5 (AJA ATC 2200-V)">
+    Sputter 5 is a second AJA ATC 2200-V. Check the [SignupMonkey page](https://signupmonkey.ece.ucsb.edu/cgi-bin/users/browse.cgi?tool_ID=60) for installed targets. Particle counts (LPD — light particle detection) are tracked before and after deposition.
+
+    | Material | P (mTorr) | Power (W) | Ar (sccm) | Rate (nm/min) | n @ 633 nm | Notes |
+    |----------|:---------:|:---------:|:---------:|:-------------:|:----------:|-------|
+    | Al | 5 | 200/300 DC/RF | 45 | TBD | — | Max power listed |
+    | Al₂O₃ | 2 | 150 DC | 45 | 5.3 | 1.641 | +5 sccm O₂ |
+    | Cr | 5 | 200 RF | 45 | 4.5 | — | |
+    | Pt | 3 | 200 DC | 45 | 7.0 | 2.068 | k ≈ 4.95 |
+    | SiO₂ | 3 | 250 | 45 | ~2.3 | 1.49 | +2–6 sccm O₂; best particle count at 6 sccm |
+    | Ti | 3 | 200 DC | 45 | 2.5 | 2.679 | k ≈ 1.85 |
+
+    SiO₂ films deposited with 6 sccm O₂ show the lowest post-deposition particle counts and are recommended for photonic applications.
+  </Tab>
+</Tabs>
+
+---
+
+## Ion Beam Deposition (Veeco NEXUS IBD)
+
+Ion-beam assisted deposition (IBAD) produces the highest-density, lowest-loss dielectric films in the facility. Argon ions sputter material from a target while a secondary ion beam of reactive gas bombards the growing film, resulting in dense, smooth films ideal for optical coatings (DBR mirrors, anti-reflection coatings, optical filters).
+
+The IBD system has an **angled and rotating substrate fixture**, enabling coating uniformity across large substrates and multi-layer optical stacks. A built-in quartz crystal monitor tracks deposition in real time.
+
+<Note>
+Users must **calibrate deposition rate** before every critical multi-layer deposition. Refer to the [IBD: Calibrating Optical Thickness](https://wiki.nanofab.ucsb.edu/wiki/IBD:_Calibrating_Optical_Thickness) wiki page for the recommended calibration procedure.
+</Note>
+
+| Material | Rate (nm/min) | n @ 633 nm | Stress (MPa) | HF Etch Rate (nm/min) | Notes |
+|----------|:------------:|:-----------:|:------------:|:---------------------:|-------|
+| SiO₂ | ≈ 5.2 | ≈ 1.494 | ≈ −390 (compressive) | ~350 | Cauchy: A=1.480, B=4.98×10⁻³ |
+| Si₃N₄ | ≈ 4.1 | ≈ 1.969 | ≈ −1590 (compressive) | ~11 | Cauchy: A=2.000, B=1.97×10⁻² |
+| Ta₂O₅ | ≈ 7.8 | ≈ 2.172 | ≈ −232 (compressive) | ~2 | Cauchy: A=2.112, B=1.89×10⁻² |
+| Al₂O₃ | ≈ 2.05 | ≈ 1.656 | ≈ −332 (compressive) | ~167 | Absorbing below ~350 nm |
+| TiO₂ | ≈ 1.29 | ≈ 2.259 | ≈ −445 (compressive) | ~5.3 | Absorbing below ~350 nm; Cauchy: A=2.435 |
+| SiOxNy | Variable | 1.46–1.97 | — | — | Tunable n by O₂/N₂ flow ratio |
+
+**SiO₂ uniformity (6-inch wafer):** mean 1678 nm, std dev 6.0 nm, RI std dev 8.6×10⁻⁴ — measured June 2010.
+
+### IBD Cleaning Procedure
+
+<Accordion title="Grid Clean Times and Multi-Run Procedure">
+  Edit the `#_GridClean` steps in your Process recipe (where `#` is your group number):
+
+  - **≤ 1 hr deposition:** 5-minute grid clean
+  - **Up to 2 hr deposition:** 10-minute grid clean
+  - **Longer depositions:** break into multiple 2-hr subroutines with grid cleans between each run; refer to recipe `1_SiO2_Dep_Multi` as a template
+
+  <Warning>
+  Do not deposit for longer than 2 hours in a single run without an intermediate grid clean. Excessive material build-up on the neutralizer grid leads to flaking and particle contamination on your sample.
+  </Warning>
+</Accordion>
+
+<Accordion title="Multi-Layer Optical Film Calibration">
+  For multi-layer optical stacks (DBR mirrors, anti-reflection coatings, optical filters), you must calibrate the optical thickness of each layer before running your device wafer. The IBD quartz crystal monitor gives a real-time thickness estimate, but the actual optical path length depends on refractive index, which can shift slightly between runs.
+
+  Follow the [IBD: Calibrating Optical Thickness](https://wiki.nanofab.ucsb.edu/wiki/IBD:_Calibrating_Optical_Thickness) procedure:
+  1. Deposit a single test layer of each material at your target recipe conditions
+  2. Measure the refractive index and physical thickness by ellipsometry
+  3. Calculate the optical thickness (n × d) and adjust deposition time accordingly
+  4. Re-run the calibration any time the target is significantly eroded or after a chamber vent
+</Accordion>

@@ -1,0 +1,182 @@
+---
+title: "Process Control Data for NanoFab Tools and Recipes"
+sidebarTitle: "Process Control Data"
+description: "Standardized NanoFab process benchmarks for tracking tool performance over time, organized by deposition, etch, and lithography tool with links to live Google Sheets data."
+---
+
+Process control data consists of standardized processes run by the NanoFab on a regular schedule, producing measurements that allow direct day-to-day and year-to-year comparisons of each tool's performance at the process level. The concept is analogous to [Statistical Process Control (SPC)](https://en.wikipedia.org/wiki/Statistical_process_control) used in industrial manufacturing: by running the same recipe under controlled conditions and tracking key metrics over time, staff and users can quickly detect when a tool drifts out of its normal operating range. Data are collected by Process Group Interns and reviewed by Process Group Staff. All datasets are hosted as Google Sheets and are linked from the individual tool pages as well as from this central reference page.
+
+<Note>
+  Recipes marked with **⭐ Production** (or ranked **A** for "Allowed") indicate processes that have been formally qualified for user work. Some datasets also include ranked comparisons (R1–R6) reflecting relative recipe maturity or performance tier. Check the individual tool page or contact Process Group Staff if you are unsure which recipe tier applies to your application.
+</Note>
+
+## PECVD Dielectrics
+
+<Accordion title="PECVD #1 (PlasmaTherm 790) — SiO₂, Si₃N₄">
+  Process control data for the PlasmaTherm 790 PECVD system, covering silicon dioxide and silicon nitride films.
+
+  | Film | Data Sheet | Plots |
+  |------|-----------|-------|
+  | All films (overview) | — | [Plots of all data](https://docs.google.com/spreadsheets/d/1fTDNXxpf4tgNYLIEs_jvehG1KvtXqqTRDBI7sHNAVvo/edit#gid=1270764394) |
+  | SiO₂ | [SiO₂ Data](https://docs.google.com/spreadsheets/d/1fTDNXxpf4tgNYLIEs_jvehG1KvtXqqTRDBI7sHNAVvo/edit#gid=0) | (see overview) |
+  | Si₃N₄ | [Si₃N₄ Data](https://docs.google.com/spreadsheets/d/1fTDNXxpf4tgNYLIEs_jvehG1KvtXqqTRDBI7sHNAVvo/edit#gid=98787450) | (see overview) |
+
+  Metrics tracked include deposition rate, refractive index, thickness uniformity (measured by Filmetrics F50 wafer map), and particle counts (Surfscan).
+</Accordion>
+
+<Accordion title="PECVD #2 (Advanced Vacuum) — SiO₂, Si₃N₄, Low-Stress Si₃N₄">
+  Process control data for the Advanced Vacuum PECVD system, which additionally supports a low-stress silicon nitride recipe.
+
+  | Film | Data Sheet | Plots |
+  |------|-----------|-------|
+  | All films (overview) | — | [Plots of all data](https://docs.google.com/spreadsheets/d/1iSW1eAAg824y9PYYLG9aiaw53PEJ-f9ofylpVlCDq9Y/edit#gid=272916741) |
+  | SiO₂ | [SiO₂ Data](https://docs.google.com/spreadsheets/d/1iSW1eAAg824y9PYYLG9aiaw53PEJ-f9ofylpVlCDq9Y/edit#gid=1313651154) | (see overview) |
+  | Si₃N₄ | [Si₃N₄ Data](https://docs.google.com/spreadsheets/d/1iSW1eAAg824y9PYYLG9aiaw53PEJ-f9ofylpVlCDq9Y/edit#gid=773875841) | (see overview) |
+  | Low-Stress Si₃N₄ | [LS-SiN Data](https://docs.google.com/spreadsheets/d/1iSW1eAAg824y9PYYLG9aiaw53PEJ-f9ofylpVlCDq9Y/edit#gid=584923738) | [LS-SiN Plots](https://docs.google.com/spreadsheets/d/1iSW1eAAg824y9PYYLG9aiaw53PEJ-f9ofylpVlCDq9Y/edit#gid=203400760) |
+</Accordion>
+
+<Accordion title="ICP-PECVD (Unaxis VLR Dep) — SiO₂ LDR/HDR, Si₃N₄, Low-Stress Si₃N₄">
+  Process control data for the Unaxis VLR ICP-PECVD system, which offers two SiO₂ deposition rate modes (Low Dep Rate and High Dep Rate) plus standard and low-stress Si₃N₄.
+
+  | Film | Data Sheet | Plots |
+  |------|-----------|-------|
+  | SiO₂ Low Dep Rate (LDR) | [SiO₂ LDR Data](https://docs.google.com/spreadsheets/d/1CuDMKFTTzGLL6CP-FEI_9cOnUaIw-432ppDFssB59wY/edit#gid=0) | [SiO₂ Film Plots](https://docs.google.com/spreadsheets/d/1CuDMKFTTzGLL6CP-FEI_9cOnUaIw-432ppDFssB59wY/edit#gid=417334948) |
+  | SiO₂ High Dep Rate (HDR) | [SiO₂ HDR Data](https://docs.google.com/spreadsheets/d/1CuDMKFTTzGLL6CP-FEI_9cOnUaIw-432ppDFssB59wY/edit#gid=1459210138) | [SiO₂ Film Plots](https://docs.google.com/spreadsheets/d/1CuDMKFTTzGLL6CP-FEI_9cOnUaIw-432ppDFssB59wY/edit#gid=417334948) |
+  | Si₃N₄ | [Si₃N₄ Data](https://docs.google.com/spreadsheets/d/1CuDMKFTTzGLL6CP-FEI_9cOnUaIw-432ppDFssB59wY/edit#gid=1670372499) | [Si₃N₄ Plots](https://docs.google.com/spreadsheets/d/1CuDMKFTTzGLL6CP-FEI_9cOnUaIw-432ppDFssB59wY/edit#gid=345725577) |
+  | Low-Stress Si₃N₄ | [LS-SiN Data](https://docs.google.com/spreadsheets/d/1CuDMKFTTzGLL6CP-FEI_9cOnUaIw-432ppDFssB59wY/edit#gid=1517031044) | [Si₃N₄ Plots](https://docs.google.com/spreadsheets/d/1CuDMKFTTzGLL6CP-FEI_9cOnUaIw-432ppDFssB59wY/edit#gid=345725577) |
+</Accordion>
+
+<Accordion title="Ion Beam Sputter Deposition (Veeco Nexus) — SiO₂, Si₃N₄, Ta₂O₅, Al₂O₃, TiO₂">
+  Process control data for the Veeco Nexus ion beam deposition (IBD) system, covering five dielectric materials used in optical coating and photonic device applications.
+
+  | Film | Data Sheet | Plots |
+  |------|-----------|-------|
+  | All films (overview) | — | [Plots of all data](https://docs.google.com/spreadsheets/d/11A0ac8NU51bmcQ_grQcq9wuPwWnfy1_9MNk2DEo5yyo/edit#gid=2030038046) |
+  | SiO₂ | [SiO₂ Data](https://docs.google.com/spreadsheets/d/11A0ac8NU51bmcQ_grQcq9wuPwWnfy1_9MNk2DEo5yyo/edit#gid=0) | (see overview) |
+  | Si₃N₄ | [Si₃N₄ Data](https://docs.google.com/spreadsheets/d/11A0ac8NU51bmcQ_grQcq9wuPwWnfy1_9MNk2DEo5yyo/edit#gid=971672318) | (see overview) |
+  | Ta₂O₅ | [Ta₂O₅ Data](https://docs.google.com/spreadsheets/d/11A0ac8NU51bmcQ_grQcq9wuPwWnfy1_9MNk2DEo5yyo/edit#gid=855566098) | (see overview) |
+  | Al₂O₃ | [Al₂O₃ Data](https://docs.google.com/spreadsheets/d/11A0ac8NU51bmcQ_grQcq9wuPwWnfy1_9MNk2DEo5yyo/edit#gid=713133870) | (see overview) |
+  | TiO₂ | [TiO₂ Data](https://docs.google.com/spreadsheets/d/11A0ac8NU51bmcQ_grQcq9wuPwWnfy1_9MNk2DEo5yyo/edit#gid=834404663) | (see overview) |
+</Accordion>
+
+## Metal Deposition
+
+<Accordion title="Sputter 5 (AJA ATC 2200-V) — Ti, Al, Cr">
+  Sheet resistance and film stress are tracked for each metal on the AJA ATC 2200-V sputter system.
+
+  | Film | Data Sheet | Plots |
+  |------|-----------|-------|
+  | Titanium | [Ti Data](https://docs.google.com/spreadsheets/d/1HiEBTkZdtZmgdtSs619Tnkn-nbCi8BPW9oZYVybjgt4/edit?gid=695635057#gid=695635057) | [Ti Plots](https://docs.google.com/spreadsheets/d/1HiEBTkZdtZmgdtSs619Tnkn-nbCi8BPW9oZYVybjgt4/edit?gid=1766775909#gid=1766775909) |
+  | Aluminum | [Al Data](https://docs.google.com/spreadsheets/d/1HiEBTkZdtZmgdtSs619Tnkn-nbCi8BPW9oZYVybjgt4/edit?gid=0#gid=0) | [Al Plots](https://docs.google.com/spreadsheets/d/1HiEBTkZdtZmgdtSs619Tnkn-nbCi8BPW9oZYVybjgt4/edit?gid=1766775909#gid=1766775909) |
+  | Chromium | [Cr Data](https://docs.google.com/spreadsheets/d/1HiEBTkZdtZmgdtSs619Tnkn-nbCi8BPW9oZYVybjgt4/edit?gid=572205583#gid=572205583) | [Cr Plots](https://docs.google.com/spreadsheets/d/1HiEBTkZdtZmgdtSs619Tnkn-nbCi8BPW9oZYVybjgt4/edit?gid=1766775909#gid=1766775909) |
+</Accordion>
+
+<Accordion title="E-Beam 4 (CHA) — Ti, Au, Cr, Ni">
+  Film stress, sheet resistance, and deposition rate are tracked for four metals on the CHA e-beam evaporator.
+
+  | Film | Data Sheet | Plots |
+  |------|-----------|-------|
+  | Titanium | [Ti Data](https://docs.google.com/spreadsheets/d/1W7OFMAlRIcbpjm7FsbCh9ZLCCbhEp0bhtAC7UqEmJ5U/edit?gid=0#gid=0) | [Ti Plots](https://docs.google.com/spreadsheets/d/1W7OFMAlRIcbpjm7FsbCh9ZLCCbhEp0bhtAC7UqEmJ5U/edit?gid=384597990#gid=384597990) |
+  | Gold | [Au Data](https://docs.google.com/spreadsheets/d/1W7OFMAlRIcbpjm7FsbCh9ZLCCbhEp0bhtAC7UqEmJ5U/edit?gid=834604706#gid=834604706) | [Au Plots](https://docs.google.com/spreadsheets/d/1W7OFMAlRIcbpjm7FsbCh9ZLCCbhEp0bhtAC7UqEmJ5U/edit?gid=721807140#gid=721807140) |
+  | Chromium | [Cr Data](https://docs.google.com/spreadsheets/d/1W7OFMAlRIcbpjm7FsbCh9ZLCCbhEp0bhtAC7UqEmJ5U/edit?gid=1629968393#gid=1629968393) | [Cr Plots](https://docs.google.com/spreadsheets/d/1W7OFMAlRIcbpjm7FsbCh9ZLCCbhEp0bhtAC7UqEmJ5U/edit?gid=701729811#gid=701729811) |
+  | Nickel | [Ni Data](https://docs.google.com/spreadsheets/d/1W7OFMAlRIcbpjm7FsbCh9ZLCCbhEp0bhtAC7UqEmJ5U/edit?gid=649905488#gid=649905488) | [Ni Plots](https://docs.google.com/spreadsheets/d/1W7OFMAlRIcbpjm7FsbCh9ZLCCbhEp0bhtAC7UqEmJ5U/edit?gid=1525197973#gid=1525197973) |
+</Accordion>
+
+<Accordion title="E-Beam 1 (Sharon) — Ti, Au, Cr, Ni">
+  Sheet resistance and film properties tracked for four metals on the Sharon e-beam evaporator.
+
+  | Film | Data Sheet | Plots |
+  |------|-----------|-------|
+  | Titanium | [Ti Data](https://docs.google.com/spreadsheets/d/1biiHilf-DZhizDz2tMp6z7nQBeOYA6r8gnqA1WEHB5A/edit?gid=0#gid=0) | [Ti Plots](https://docs.google.com/spreadsheets/d/1biiHilf-DZhizDz2tMp6z7nQBeOYA6r8gnqA1WEHB5A/edit?gid=1305007052#gid=1305007052) |
+  | Gold | [Au Data](https://docs.google.com/spreadsheets/d/1biiHilf-DZhizDz2tMp6z7nQBeOYA6r8gnqA1WEHB5A/edit?gid=1762267354#gid=1762267354) | [Au Plots](https://docs.google.com/spreadsheets/d/1biiHilf-DZhizDz2tMp6z7nQBeOYA6r8gnqA1WEHB5A/edit?gid=1245613525#gid=1245613525) |
+  | Chromium | [Cr Data](https://wiki.nanofab.ucsb.edu/wiki/Process_Group_-_Process_Control_Data) | [Cr Plots](https://docs.google.com/spreadsheets/d/1biiHilf-DZhizDz2tMp6z7nQBeOYA6r8gnqA1WEHB5A/edit?gid=424169133#gid=424169133) |
+  | Nickel | [Ni Data](https://docs.google.com/spreadsheets/d/1biiHilf-DZhizDz2tMp6z7nQBeOYA6r8gnqA1WEHB5A/edit?gid=679240351#gid=679240351) | [Ni Plots](https://docs.google.com/spreadsheets/d/1biiHilf-DZhizDz2tMp6z7nQBeOYA6r8gnqA1WEHB5A/edit?gid=1463522927#gid=1463522927) |
+</Accordion>
+
+## Etching
+
+<Accordion title="PlasmaTherm SLR Fluorine ICP Etcher — SiO₂ (CHF₃/CF₄), Si (SiVertHFv2)">
+  The fluorine ICP etcher is monitored with two very different process control recipes, each chosen to reveal a different failure mode.
+
+  **SiO₂ etch (CHF₃/CF₄):** SiO₂ etching is relatively insensitive to chamber condition — this process is used to establish a stable baseline.
+
+  | | Data Sheet | Plots |
+  |---|-----------|-------|
+  | SiO₂ CHF₃/CF₄ | [Etch Data](https://docs.google.com/spreadsheets/d/15hYkCqL3UNNayt4sXrvVi4mBj-OSdnF7PE29mQW9AEY/edit?usp=sharing) | [Plots](https://docs.google.com/spreadsheets/d/15hYkCqL3UNNayt4sXrvVi4mBj-OSdnF7PE29mQW9AEY/edit#gid=1804752281) |
+
+  **Si etch (SiVertHFv2, C₄F₈/SF₆/CF₄):** Silicon etching is much more sensitive to chamber contamination, allowing early detection of process drift. Recipe runs on a 100 mm silicon wafer with ~50% open area and a photoresist mask.
+
+  | | Data Sheet | Plots |
+  |---|-----------|-------|
+  | Si C₄F₈/SF₆/CF₄ | [Etch Data](https://docs.google.com/spreadsheets/d/15iRs-JhfgkMto5rZVtG0hJjcLMiHy039_ahv2nus0UQ/edit?gid=0#gid=0) | [Plots](https://docs.google.com/spreadsheets/d/15iRs-JhfgkMto5rZVtG0hJjcLMiHy039_ahv2nus0UQ/edit?gid=1804752281#gid=1804752281) |
+</Accordion>
+
+<Accordion title="Panasonic ICP #1 — SiO₂ (CHF₃/CF₄)">
+  SiO₂ etch calibration data for the Panasonic ICP #1 system using the CHF₃/CF₄ chemistry.
+
+  | | Data Sheet | Plots |
+  |---|-----------|-------|
+  | SiO₂ CHF₃/CF₄ | [Etch Data](https://docs.google.com/spreadsheets/d/1gBqCYXSl7IqpNL-yI11cuURlfZpTWwXUVM9hY_gGpT8/edit?usp=sharing) | [Plots](https://docs.google.com/spreadsheets/d/1gBqCYXSl7IqpNL-yI11cuURlfZpTWwXUVM9hY_gGpT8/edit#gid=1804752281) |
+</Accordion>
+
+<Accordion title="Panasonic ICP #2 — GaAs (N₂/Cl₂), SiO₂ (CHF₃/CF₄)">
+  Two process control recipes are maintained for Panasonic ICP #2: a GaAs chlorine etch for III–V compound semiconductor users, and a SiO₂ fluorine etch analogous to ICP #1.
+
+  | Film | Data Sheet | Plots |
+  |------|-----------|-------|
+  | GaAs N₂/Cl₂ | [Etch Data](https://docs.google.com/spreadsheets/d/16gHOO3PQn_LinrXGPeSTSBf5dnw3leSLh1gq0PLr43w/edit?gid=0#gid=0) | [Plots](https://docs.google.com/spreadsheets/d/16gHOO3PQn_LinrXGPeSTSBf5dnw3leSLh1gq0PLr43w/edit?gid=1804752281#gid=1804752281) |
+  | SiO₂ CHF₃/CF₄ | [Etch Data](https://docs.google.com/spreadsheets/d/1m0l_UK2lDxlgww4f6nfXe4aQedNeDZsLs46jQ5wR4zw/edit?usp=sharing) | [Plots](https://docs.google.com/spreadsheets/d/1m0l_UK2lDxlgww4f6nfXe4aQedNeDZsLs46jQ5wR4zw/edit#gid=1804752281) |
+</Accordion>
+
+<Accordion title="Oxford PlasmaPro Cobra — InP Ridge Etch (Cl₂/H₂/Ar, 200 °C), GaN Etch (Cl₂/BCl₃/Ar, 200 °C)">
+  The Oxford PlasmaPro Cobra is calibrated with two high-temperature III–V etch recipes. The legacy 60 °C InP recipe is no longer actively calibrated.
+
+  **InP Ridge Etch — Cl₂/H₂/Ar at 200 °C** (active): 1 cm piece with ~50% SiO₂ hard mask.
+
+  | | Data Sheet | Plots |
+  |---|-----------|-------|
+  | InP Cl₂/H₂/Ar 200 °C | [Etch Data](https://docs.google.com/spreadsheets/d/1LE5Cug9uJFYEwu0ZsNsp0W1dTRzcO2EKFhC0wu3w0n4/edit?gid=0#gid=0) | [Plots](https://docs.google.com/spreadsheets/d/1LE5Cug9uJFYEwu0ZsNsp0W1dTRzcO2EKFhC0wu3w0n4/edit?gid=1804752281#gid=1804752281) |
+
+  **GaN Etch — Cl₂/BCl₃/Ar at 200 °C**: Recipe _Std GaN Etch - BCl3/Cl2/Ar - 200C (Public)_, ~1.2 µm deep GaN etch on sapphire substrate with SiO₂ mask.
+
+  | | Data Sheet | Plots |
+  |---|-----------|-------|
+  | GaN Cl₂/BCl₃/Ar 200 °C | [Etch Data](https://docs.google.com/spreadsheets/d/1Pk8VwZlZ2lUf3aL9J2El5ZygqHY040TX3ZAMwa33LpE/edit?gid=0#gid=0) | [Plots](https://docs.google.com/spreadsheets/d/1Pk8VwZlZ2lUf3aL9J2El5ZygqHY040TX3ZAMwa33LpE/edit?gid=507237279#gid=507237279) |
+
+  <Note>
+    The legacy InP ridge etch recipe at 60 °C (Cl₂/CH₄/H₂) has archived data but is **no longer actively calibrated**. Contact Process Group Staff if you need historical comparisons.
+  </Note>
+</Accordion>
+
+<Accordion title="PlasmaTherm DSEIII Deep Silicon Etcher — Bosch Process (C₄F₈/SF₆/Ar)">
+  The DSEIII Bosch etch is calibrated using recipe _STD\_Bosch\_Si (⭐ Production)_, run on a 100 mm silicon wafer with ~50% open area, photoresist mask, and ~40 µm target depth.
+
+  | | Data Sheet | Plots |
+  |---|-----------|-------|
+  | Si Bosch C₄F₈/SF₆/Ar | [Etch Data](https://docs.google.com/spreadsheets/d/1xQcdUH560nT928miZMeP7xxQSwHz_a_EB9s_Kb1LSfg/edit?gid=0#gid=0) | [Plots](https://docs.google.com/spreadsheets/d/1xQcdUH560nT928miZMeP7xxQSwHz_a_EB9s_Kb1LSfg/edit?gid=1804752281#gid=1804752281) |
+
+  Key metrics include etch rate, scallop depth, profile angle, and mask selectivity.
+</Accordion>
+
+## Lithography
+
+<Accordion title="ASML DUV Stepper (#3) — CD Repeatability and Particulate Contamination">
+  The Process Group regularly exposes a sensitive lithography process on the ASML DUV stepper to detect small changes in dose repeatability and wafer flatness — the two most common causes of CD drift.
+
+  **What is measured:**
+  - **Critical Dimension (CD):** Linewidth of 320 nm features, measured by SEM and tracked over time.
+  - **Wafer-stage particulate contamination:** Particle counts and distribution monitored after each calibration run.
+
+  | | Data |
+  |---|------|
+  | CD Repeatability Plots | [View Plots](https://docs.google.com/spreadsheets/d/1xW1TFH_QjPMWl9T1jiKzwmYe4B2wg7KY-nqOKUoXttI/edit#gid=1804752281) |
+  | CD Uniformity & Particle Contamination Data | [View Data](https://docs.google.com/spreadsheets/d/1xW1TFH_QjPMWl9T1jiKzwmYe4B2wg7KY-nqOKUoXttI/edit#gid=0) |
+</Accordion>
+
+## How to Interpret the Data
+
+Each Google Sheet follows a consistent structure: raw measurement data appears on the first tab(s), and auto-generated SPC-style plots appear on a dedicated "Plots" tab. The plots display the measured parameter versus date, with statistical control limits derived from historical data. If you observe that recent data points are consistently outside the control limits or show a trend, contact Process Group Staff — this may indicate that the tool needs maintenance before your run.
+
+<Tip>
+  These same data links appear on each tool's individual wiki page under the **Process Control** section, so you can access them directly from the tool page you are already viewing.
+</Tip>

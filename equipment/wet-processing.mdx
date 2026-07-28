@@ -1,0 +1,102 @@
+---
+title: "Wet Processing Tools and Benches at UCSB Nanofab"
+sidebarTitle: "Wet Processing"
+description: "Guide to all wet processing benches, chemical stations, plating, polishing, and automated coat/develop tools at the UCSB Nanofabrication Facility."
+---
+
+Wet processing at the UCSB Nanofab encompasses everything from organic solvent cleaning before lithography to aggressive acid/base etching, electroplating, chemical-mechanical polishing, and automated spin coat/develop. The facility maintains a complete set of wet benches organized by chemistry type, with dedicated areas for solvents, general acids and bases, and highly hazardous chemistries such as hydrofluoric acid (HF) and tetramethylammonium hydroxide (TMAH). Understanding which bench to use — and what personal protective equipment (PPE) is required — is essential before you begin any wet process. The [Chemical List](https://wiki.nanofab.ucsb.edu/wiki/Chemical_List) page on the Wiki catalogs all stocked chemicals including developers, etchants, and solvents.
+
+<Warning>
+**HF and TMAH** are acutely hazardous chemicals that require specific PPE beyond standard lab gloves. You must wear **TRIonic (triple-layer) gloves and a full face shield** whenever working at the HF/TMAH benches. Standard nitrile gloves do NOT provide adequate protection against HF. Failure to use correct PPE is a serious safety violation. If you are unsure about required PPE, stop and contact a staff member before proceeding.
+</Warning>
+
+## Wet Bench Overview
+
+All wet benches are located within the main cleanroom. Each bench type is dedicated to a specific class of chemistry to prevent cross-contamination and ensure user safety.
+
+### Solvent Cleaning Benches
+
+| Bench | Typical Chemistries | Primary Use |
+|-------|-------------------|-------------|
+| Solvent Cleaning Benches (multiple) | Acetone, IPA, methanol, NMP, remover PG | Pre-lithography cleaning; photoresist strip; sample degreasing |
+
+Solvent benches are equipped with POLOS automated spinners for consistent spin-rinse steps. All solvent waste is collected separately from aqueous waste.
+
+### Spin Coat Benches
+
+| Bench | Features | Primary Use |
+|-------|----------|-------------|
+| Spin Coat Benches (multiple) | Integrated spin coaters; pre-set hotplates | Manual photoresist and polyimide coating; bake steps |
+
+Hotplates on the spin coat benches are preset to temperatures commonly used for photoresist soft-bake (e.g., 90 °C, 100 °C, 110 °C). You can request custom hotplate temperatures through the tool supervisor.
+
+### Develop Benches
+
+| Bench | Typical Chemistries | Primary Use |
+|-------|-------------------|-------------|
+| Develop Benches (multiple) | MF-319, MF-26A, CD-26, AZ 300 MIF, TMAH | Photoresist development after exposure |
+
+<Warning>
+Many photoresist developers contain **TMAH**, which is highly toxic by skin absorption. Use appropriate chemical-resistant gloves and work at the designated TMAH-rated develop bench or HF/TMAH bench as directed by staff.
+</Warning>
+
+### Toxic Corrosive Benches
+
+| Bench | Typical Chemistries | Primary Use |
+|-------|-------------------|-------------|
+| Toxic Corrosive Benches | H₂SO₄, H₂O₂, HCl, HNO₃, H₃PO₄, KOH, NH₄OH | Piranha clean, RCA clean, III-V etching, oxide etching |
+| Wafer Toxic Corrosive Bench | Same as above, wafer-scale | Full-wafer acid/base processing |
+
+These benches are plumbed with DI water for rinse steps and are connected to the facility's acid neutralization system.
+
+### HF/TMAH Processing Benches
+
+| Bench | Chemistries | Primary Use |
+|-------|------------|-------------|
+| HF/TMAH Processing Benches | Buffered HF (BOE), 49% HF, TMAH (25% and 5%) | SiO₂ and Si₃N₄ wet etch; anisotropic silicon etch; sacrificial oxide strip |
+
+<Warning>
+**Full PPE required at all times at HF/TMAH benches:** TRIonic (triple-layer) chemical-resistant gloves, full face shield (not just safety glasses), cleanroom gown, and closed-toe shoes. HF penetrates skin rapidly and can cause systemic toxicity — treatment requires calcium gluconate gel, which is stocked at the bench. Familiarize yourself with the HF emergency response procedure before your first use.
+</Warning>
+
+Plastic (polypropylene or Teflon) containers must be used for all HF and KOH solutions — never use glass.
+
+## Plating
+
+| Tool | Location | Process | Notes |
+|------|----------|---------|-------|
+| Plating Bench | Wet Processing Area | Nickel, copper, and other metal electroplating | Contact supervisor for solution composition and plating recipes |
+| Gold Plating Bench (Semcon) | Wet Processing Area | Selective gold electroplating | Used for contact metallization and wire-bond pad finishing |
+
+Electroplating requires a patterned seed layer and photoresist mold. Contact the tool supervisor for plating solution chemistry, current density parameters, and waste disposal procedures.
+
+## Spin Rinse Dryer
+
+| Tool | Model | Location | Wafer Size | Notes |
+|------|-------|----------|-----------|-------|
+| Spin Rinse Dryer | SemiTool | Bay 6 | Up to 6" | Automated DI rinse and dry; reduces watermarks vs. hand drying |
+
+The SemiTool spin rinse dryer (SRD) provides automated cascade DI water rinse followed by high-speed spin dry. It is the preferred drying method after any wet chemical step to ensure particle-free, watermark-free surfaces.
+
+## Polishing
+
+| Tool | Model | Process | Notes |
+|------|-------|---------|-------|
+| Chemical-Mechanical Polisher (Logitech) | Logitech CMP | CMP with slurry | SiO₂ and substrate planarization; requires training |
+| Mechanical Polisher (Allied) | Allied High-Tech | Lapping and mechanical polishing | Sample thinning; surface preparation; no slurry chemistry |
+
+<Note>
+CMP (chemical-mechanical polishing) is used for planarization of dielectric layers and can also thin substrates. Bring your own polishing slurry unless a standard Nanofab slurry is available — confirm with staff beforehand.
+</Note>
+
+## Automated Coat and Develop
+
+| Tool | Model | Location | Notes |
+|------|-------|----------|-------|
+| Automated Coat/Develop (S-Cubed Flexi) | S-Cubed Flexi | Bay 6 | Fully automated spin coat, bake, and develop; high run-to-run uniformity |
+
+The S-Cubed Flexi is a programmable automated track that performs spin coat, soft bake, edge-bead removal, post-exposure bake, and development in a single hands-off sequence. It is also listed under the Lithography tools section because it integrates tightly with exposure tool workflows.
+
+<Tip>
+If you are processing multiple wafers per day, the S-Cubed Flexi dramatically improves resist thickness uniformity and throughput compared to manual coating. Schedule time on both the coater and your exposure tool in sequence on SignupMonkey.
+</Tip>

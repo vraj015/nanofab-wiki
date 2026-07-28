@@ -1,0 +1,70 @@
+---
+title: "Thermal Processing Tools at the UCSB Nanofab"
+sidebarTitle: "Thermal Processing"
+description: "Complete guide to rapid thermal processors, tube furnaces, wafer bonders, and lab ovens for annealing, oxidation, and bonding at the UCSB Nanofab."
+---
+
+Thermal processing is a critical step in semiconductor fabrication, enabling dopant activation, oxide growth, nitride deposition, contact alloying, wafer bonding, and photoresist curing. The UCSB Nanofab offers a range of thermal tools spanning millisecond-scale rapid thermal annealing (RTA) through multi-hour tube furnace processes at temperatures up to 1200 °C. Choosing the right tool depends on your target temperature, process atmosphere, substrate material, and whether you need a slow ramp (furnace) or fast spike (RTP). Refer to the Thermal Processing Recipes page on the Wiki for characterized process data, and contact the tool supervisor before your first run on any of these systems.
+
+<Note>
+Tube furnaces are shared resources and may be dedicated to specific process chemistries (e.g., oxidizing, reducing, or inert atmospheres). Some furnaces are restricted to specific substrate materials (e.g., silicon-only or III-V) to prevent cross-contamination. Confirm compatibility with the tool supervisor before scheduling.
+</Note>
+
+## Rapid Thermal Processors (RTP/RTA)
+
+Rapid thermal processors use high-intensity lamp arrays to ramp substrate temperatures at rates of tens to hundreds of degrees per second. They are ideal for short, high-temperature anneals (dopant activation, ohmic contact formation, oxide reflow) with minimal dopant diffusion.
+
+| Tool | Manufacturer | Model | Location | Max Temp | Wafer Size | Key Features |
+|------|-------------|-------|----------|----------|-----------|--------------|
+| RTP 1 (AET RX6) | AET | RX6 | Bay 5 | ~1100 °C | Up to 6" | Pyrometer control; forming gas, O₂, N₂ atmospheres |
+| RTP 2 (SSI Solaris 150) | SSI / Solaris | Solaris 150 | Bay 5 | ~1100 °C | Up to 6" | Lamp-heated; multiple gas inputs; rapid spike anneals |
+
+<Tip>
+For ohmic contact formation on GaAs or InP, a forming-gas (N₂/H₂) anneal in the AET RX6 with a pyrometer-controlled short spike is the standard approach. Check the Thermal Processing Recipes page for typical temperatures and dwell times for common III-V and Si contacts.
+</Tip>
+
+## Tube Furnaces
+
+Tube furnaces provide slow, uniform heating for processes that require long anneal times, controlled oxidation, or precise atmosphere management. They are used for thermal oxidation of silicon, nitride growth, wafer bonding pre-treatment, and AlGaAs wet oxidation.
+
+| Tool | Manufacturer | Location | Max Temp | Wafer Size | Atmosphere | Primary Use |
+|------|-------------|----------|----------|-----------|-----------|-------------|
+| Tube Furnace (Tystar 8300) | Tystar | Bay 5 | ~1200 °C | Up to 6" | O₂, N₂, forming gas, H₂O (steam) | Thermal oxidation of silicon; diffusion anneals |
+| Tube Furnace Wafer Bonding (Thermco) | Thermco | Bay 5 | ~1100 °C | Up to 4" | O₂, N₂ | Pre-bond anneal; oxide growth for wafer bonding |
+| Tube Furnace AlGaAs Oxidation (Lindberg) | Lindberg | Bay 5 | ~450 °C (wet oxidation) | Up to 3" | Steam (H₂O) / N₂ | Selective wet oxidation of AlₓGa₁₋ₓAs for VCSEL and photonic device fabrication |
+
+<Warning>
+The Lindberg AlGaAs Oxidation furnace operates at relatively low temperatures but uses steam (wet oxidation) to selectively oxidize high-Al-content AlGaAs layers. This is a specialized process — contact the supervisor for oxidation rate calibrations and to confirm your Al composition and layer structure before scheduling.
+</Warning>
+
+## Wafer Bonders
+
+Wafer bonders apply heat and pressure (and optionally an electric field for anodic bonding) to permanently bond two wafers or a wafer and substrate together. They are used for SOI fabrication, MEMS encapsulation, and device transfer.
+
+| Tool | Manufacturer | Model | Location | Bonding Type | Max Wafer | Notes |
+|------|-------------|-------|----------|-------------|-----------|-------|
+| Wafer Bonder (SUSS SB6-8E) | SUSS MicroTec | SB6-8E | Back-End Lab | Direct, anodic, eutectic | Up to 8" | High-force press; temperature and vacuum control; anodic bonding option |
+| Wafer Bonder/Wax Mounting (Logitech WBS2) | Logitech | WBS2 | Back-End Lab | Wax bonding | Up to 4" | Used for substrate mounting before lapping/polishing; reversible with wax removal |
+
+<Note>
+Surface preparation is critical for direct wafer bonding. Use the **EVG 810 Plasma Activation** system (see Dry Etch page) or the **YES EcoClean** to activate surfaces immediately before bonding. Delays between surface activation and bonding reduce bond quality.
+</Note>
+
+## Ovens
+
+Lab ovens provide slow, uniform heating at lower temperatures than tube furnaces and are used for photoresist hard-bake, polyimide cure, epoxy cure, and other moderate-temperature processes. The Nanofab operates several ovens across a range of temperature capabilities.
+
+| Tool | Manufacturer | Model | Location | Max Temp | Primary Use |
+|------|-------------|-------|----------|----------|-------------|
+| Ovens 1, 2 & 3 (Labline) | Labline | — | Bay 6 | ~250 °C | Photoresist hard-bake; solvent bake; general curing |
+| Oven 4 (Thermo-Fisher HeraTherm) | Thermo-Fisher | HeraTherm | Bay 6 | ~220 °C | General-purpose convection oven; uniform temperature |
+| Oven 5 (Labline) | Labline | — | Bay 6 | ~250 °C | Photoresist bake; general curing |
+| High Temp Oven (Blue M) | Blue M | — | Bay 5 | ~600 °C | High-temperature cure; BCB and polyimide hard-cure; solder reflow pre-treatment |
+
+<Tip>
+For polyimide hard-cure (e.g., HD-8000 series), the **Blue M High Temp Oven** is typically used with a nitrogen purge to prevent oxidation during the >300 °C cure cycle. Contact the supervisor for oven atmosphere options and confirm your maximum substrate temperature before loading.
+</Tip>
+
+<Note>
+An overview of all lab ovens, including temperature calibration status and current assignments, is maintained on the [Ovens Overview](https://wiki.nanofab.ucsb.edu/wiki/Ovens_-_Overview_of_All_Lab_Ovens) page on the Wiki.
+</Note>

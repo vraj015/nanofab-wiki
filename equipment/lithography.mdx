@@ -1,0 +1,89 @@
+---
+title: "Lithography Tools at the UCSB Nanofab"
+sidebarTitle: "Lithography"
+description: "Complete guide to all lithography tools at the UCSB Nanofab, from contact aligners and steppers to e-beam, FIB, and direct-write laser systems."
+---
+
+Patterning is the foundation of nanofabrication, and the UCSB Nanofab provides a broad spectrum of lithography options to match your resolution, throughput, and substrate requirements. Tools are located primarily in the lithography yellow area of Bay 6, with direct-write and e-beam systems in their own dedicated spaces. From broad-area flood exposure to sub-10 nm electron-beam patterning, the facility supports research spanning optical MEMS, photonics, III-V devices, silicon photonics, and beyond. All lithography tools require training and approval before you can reserve time — contact the tool supervisor listed on each tool's SignupMonkey page to get started.
+
+<Note>
+Photoresist chemicals, developers, and solvents are stocked by the Nanofab at no additional charge. Refer to the Chemical Datasheets and Lithography Recipes pages on the Wiki for spin curves, exposure doses, and bake parameters. If you need a chemical not currently stocked, contact staff before bringing it into the lab.
+</Note>
+
+## Contact Aligners
+
+Contact and proximity aligners expose your resist by pressing or hovering a chrome-on-glass mask directly above the substrate. They are well-suited for features down to ~1 µm at high throughput on a variety of substrate shapes and sizes.
+
+| Tool | Model | Location | Min. Feature | Wafer Size | Notes |
+|------|-------|----------|-------------|------------|-------|
+| Contact Aligners (SUSS MJB-3) | SUSS MJB-3 | Bay 6 | ~1 µm | Up to 3" | Multiple units; backside alignment (Near-IR) available |
+| Contact Aligner (SUSS MA-6) | SUSS MA-6 | Bay 6 | ~0.8 µm | Up to 6" | Hard, soft, and vacuum contact; proximity mode |
+
+<Tip>
+The SUSS MJB-3 includes a Near-IR inspection port (MJB-IR) that lets you perform backside alignment without an IR camera — useful for aligning opaque substrates.
+</Tip>
+
+## Steppers
+
+Steppers project a reduced image of a reticle onto the wafer in a step-and-repeat fashion, providing superior resolution and layer-to-layer alignment compared to contact aligners. The Nanofab operates both i-line and deep-UV steppers.
+
+| Tool | Model | Wavelength | Min. Feature | Wafer Size | Notes |
+|------|-------|-----------|-------------|------------|-------|
+| Stepper 2 (AutoStep 200) | GCA AutoStep 200 | 365 nm (i-line) | ~0.5 µm | Up to 6" | 5× reduction reticle; automated wafer handling |
+| Stepper 3 (ASML DUV) | ASML | 248 nm (DUV) | ~0.25 µm | Up to 8" | Deep-UV; advanced alignment; highest resolution optical tool |
+
+<Warning>
+Steppers require dedicated reticles (not the same as contact aligner masks). Contact the tool supervisor well in advance to discuss reticle specifications and any design-rule constraints before tape-out.
+</Warning>
+
+## Direct-Write Lithography
+
+Direct-write tools expose resist without a physical mask, making them ideal for rapid prototyping, small device counts, or features that demand sub-micron or nanoscale resolution. The Nanofab offers laser, electron-beam, and focused-ion-beam direct-write options.
+
+### Laser Direct-Write
+
+| Tool | Model | Wavelength | Min. Feature | Wafer Size | Notes |
+|------|-------|-----------|-------------|------------|-------|
+| Maskless Aligner (Heidelberg MLA150) | Heidelberg MLA150 | 375 nm / 405 nm | ~0.6 µm | Up to 6" | High-speed DMD-based exposure; grayscale lithography capable |
+| Maskless Aligner (Raith PicoMaster XF) | Raith PicoMaster XF | 405 nm | ~0.8 µm | Chips to 4" | Confocal autofocus; suited for non-planar substrates |
+
+### Electron-Beam Lithography
+
+| Tool | Model | Min. Feature | Field Size | Notes |
+|------|-------|-------------|-----------|-------|
+| Raith EBPG 5150+ | Raith EBPG 5150+ | &lt;10 nm | 1 mm × 1 mm | Dedicated EBL system; 100 kV; high throughput for research wafers |
+| E-Beam Lithography (Nabity v9) | JEOL IT800SHL + Nabity | &lt;20 nm | SEM field | Uses SEM 1 with Nabity NPGS pattern gen. add-on; schedule via SEM 1 |
+
+<Note>
+E-beam lithography on the Raith EBPG 5150+ is the primary tool for sub-100 nm patterning. The Nabity system on SEM 1 is available as an alternative for smaller write areas. Both tools require specialized training.
+</Note>
+
+### Focused Ion Beam Lithography
+
+| Tool | Model | Beam | Min. Feature | Notes |
+|------|-------|------|-------------|-------|
+| Raith Velion FIB | Raith Velion | 30 keV Ga⁺ | &lt;10 nm | Direct milling or ion-beam patterning; also used for cross-section and dry etch (see Dry Etch page) |
+
+## DUV Flood Exposure
+
+| Tool | Description | Location |
+|------|-------------|----------|
+| DUV Flood Expose | Broad-area deep-UV flood lamp for chemically amplified DUV resists | Bay 6 |
+
+The DUV flood expose tool is used to post-expose chemically amplified resists (e.g., after stepper exposure) or to flood-expose DUV-sensitive layers without a mask.
+
+## Automated Coat and Develop
+
+| Tool | Model | Location | Notes |
+|------|-------|----------|-------|
+| Automated Coat/Develop (S-Cubed Flexi) | S-Cubed Flexi | Bay 6 | Automated track system for spin-coat, bake, and develop; consistent across wafer lots |
+
+<Tip>
+For manual coat and develop, the **Spin Coat Benches** in Bay 6 have pre-set hotplates appropriate for common photoresist bakes. POLOS automated spinners are also available on the Develop and Solvent benches. See the Wet Processing page for details.
+</Tip>
+
+## Training Requirements
+
+<Warning>
+Every lithography tool requires tool-specific training before you are permitted to use it independently. Training is scheduled through the tool supervisor. After training, your account must be approved on SignupMonkey before you can make reservations. Do not attempt to operate any tool without prior approval — improper use can damage expensive optics and contaminate tooling.
+</Warning>

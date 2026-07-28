@@ -1,0 +1,256 @@
+---
+title: "Photolithography and E-Beam Lithography Recipes Guide"
+sidebarTitle: "Lithography"
+description: "Starting recipes for photoresist coating, exposure, develop, lift-off, and e-beam lithography at the UCSB Nanofab, with process maturity ranking explained."
+---
+
+Lithography is the pattern-transfer backbone of nearly every process flow at the Nanofab. This page collects starting-point recipes for UV photolithography (contact, stepper, and direct-write), e-beam lithography, automated coat/develop sequences on the S-Cubed Flexi, lift-off bi-layer processes, and low-K spin-on dielectric coatings. Because substrate reflectivity, topography, and feature geometry all influence the final result, you should treat every recipe here as a calibration starting point rather than a guaranteed process — run a Focus/Exposure Matrix (FEM/FEA) before committing to tight-tolerance work.
+
+<Note>
+All recipes on this page are **approximate starting points**. Substrate material, surface reflectivity, topography height, and feature size can all shift your optimal dose and focus. Run a Focus/Exposure Matrix (FEM/FEA) to locate your process window before any critical patterning step.
+</Note>
+
+## Process Maturity Ranking
+
+Every recipe in the Nanofab wiki is tagged with a process maturity level so you can quickly judge how well-characterized a given process is before you rely on it.
+
+| Level | Meaning |
+|-------|---------|
+| **A** | Process **A**llowed — materials are stocked, but the process has never been run |
+| **R1** | Run at least once |
+| **R2** | Run and procedure is documented |
+| **R3** | Run, documented, and supporting data are available |
+| **R4** | Documented procedure with regular (≥ 4×/year) data; **no** in-situ control |
+| **R5** | Documented procedure with regular (≥ 4×/year) data **and** in-situ control |
+| **R6** | Full control charts and limits available — a controlled process |
+
+When you see a maturity level linked in the recipe tables, clicking it takes you directly to the corresponding recipe page or data sheet on the wiki.
+
+---
+
+## Photoresist Options
+
+The Nanofab stocks a wide selection of i-line, broadband, DUV, and e-beam resists. Use the table below to find the right family for your application, then follow the links to the detailed process recipes.
+
+<Tabs>
+  <Tab title="Positive Resists (i-line / Broadband)">
+    | Resist | Thickness Range | Notes |
+    |--------|----------------|-------|
+    | AZ4110 | ~1 µm | Thin, high-resolution AZ 4000 family |
+    | AZ4210 | ~2 µm | Mid-thickness AZ 4000 family |
+    | AZ4620 | ~6 µm | Thick resist; ideal for deep wet-etch masks |
+    | OCG 825-35CS | ~1 µm | Older i-line positive, good uniformity |
+    | SPR 955 CM-0.9 | ~0.9 µm | High-resolution stepper resist (R5 on AutoStep 200) |
+    | SPR 955 CM-1.8 | ~1.8 µm | Same chemistry, thicker formulation |
+    | SPR 220-3.0 | ~3 µm | Thick i-line; stepper and contact use |
+    | SPR 220-7.0 | ~7 µm | Very thick i-line for high-aspect features |
+    | THMR-IP3600 HP D | ~0.3–0.6 µm | Thin, high-resolution; used for holography |
+  </Tab>
+  <Tab title="Positive Resists (DUV 248 nm)">
+    | Resist | Notes |
+    |--------|-------|
+    | UV6-0.8 | Primary DUV imaging resist for ASML DUV Stepper (R5); requires PAB + PEB |
+    | UV210-0.3 | Ultra-thin DUV resist; R1 on ASML |
+    | UV26-2.5 | Thicker DUV chemically amplified resist |
+  </Tab>
+  <Tab title="Negative Resists">
+    | Resist | Thickness Range | Notes |
+    |--------|----------------|-------|
+    | AZ5214-EIR | ~1.4 µm | Image-reversal mode for lift-off undercut |
+    | AZnLOF 2020 | ~2 µm | Negative-tone LOF; excellent undercut for lift-off |
+    | AZnLOF 2035 | ~3.5 µm | Thicker LOF family |
+    | AZnLOF 2070 | ~7 µm | Very thick LOF |
+    | AZnLOF 5510 | ~1 µm | Thin negative-tone LOF |
+    | UVN30-0.8 | ~0.8 µm | DUV negative resist; R6 on ASML (best-characterized) |
+    | SU-8 2005/2010/2015 | 5–15 µm | Thick epoxy negative; permanent structures |
+    | SU-8 2075 | up to 200 µm | Ultra-thick SU-8 for MEMS/microfluidics |
+    | NR9-1000/3000/6000 PY | 1–6 µm | Futurrex lift-off resists; develop in AZ300MIF |
+  </Tab>
+</Tabs>
+
+---
+
+## Automated Coat/Develop Recipes (S-Cubed Flexi)
+
+The S-Cubed Flexi automated coat/bake/develop system handles hotplate pre-set, BARC coat, UV6 coat, chain (BARC + imaging resist in a single run), post-exposure bake (PEB), and develop steps. Only staff may write or edit recipes — contact the tool supervisor if you need a new recipe. ASML cassettes can be loaded directly onto this tool.
+
+<Warning>
+**DO NOT edit developer recipes** unless you are staff-authorized. Incorrectly programmed developer sequences can damage the dispense system.
+</Warning>
+
+<Tabs>
+  <Tab title="Hotplate Set Routes">
+    Before coating with UV6 or DSK, you must pre-set hotplate HP4 to the correct temperature using one of the routes below. HP1–HP3 are fixed at 135 °C, 170 °C, and 170 °C respectively.
+
+    | Route Name | HP4 Target | Notes |
+    |------------|-----------|-------|
+    | `HP4-SET-220C` | 220 °C | ±2 °C overshoot on completion |
+    | `HP4-SET-210C` | 210 °C | |
+    | `HP4-SET-200C` | 200 °C | |
+    | `HP4-SET-185C` | 185 °C | |
+  </Tab>
+  <Tab title="BARC Coat (DSK101)">
+    DS-K101-304 is the stocked DUV bottom anti-reflection coating (BARC). Its develop rate depends on bake temperature — use 185 °C for a **developable BARC** (dissolves during develop, creates undercut) or 220 °C for a **dry-etchable BARC** (equivalent to DUV-42P, requires O₂ plasma removal).
+
+    **1.5 krpm recipes (~40 nm, recommended for best AR properties)**
+
+    | Route Name | Spin | Bake | Requires |
+    |------------|------|------|----------|
+    | `COAT-DSK101-304[1.5K]-185C` | 1.5 krpm | 185 °C | HP4 = 185 °C |
+    | `COAT-DSK101-304[1.5K]-200C` | 1.5 krpm | 200 °C | HP4 = 200 °C |
+    | `COAT-DSK101-304[1.5K]-210C` | 1.5 krpm | 210 °C | HP4 = 210 °C |
+    | `COAT-DSK101-304[1.5K]-220C` | 1.5 krpm | 220 °C | HP4 = 220 °C |
+
+    **5 krpm recipes (~20 nm, legacy/historical processes)**
+
+    | Route Name | Spin | Bake |
+    |------------|------|------|
+    | `COAT-DSK101-304[5K]-185C` | 5.0 krpm | 185 °C |
+    | `COAT-DSK101-304[5K]-220C` | 5.0 krpm | 220 °C |
+    *(200 °C and 210 °C variants also available)*
+  </Tab>
+  <Tab title="UV6 Coat Routes">
+    UV6-0.8 is the primary imaging resist for the ASML DUV stepper. All UV6 routes bake at HP1 = 135 °C. Film thickness is controlled by spin speed — consult the UV6 datasheet spin curves for exact thickness vs. RPM. Note that exact RPM on the S-Cubed may differ slightly from manual Headway spinners.
+
+    | Route Name | Spin Speed | Bake |
+    |------------|-----------|------|
+    | `COAT-UV6[2K]-135C` | 2.0 krpm | 135 °C |
+    | `COAT-UV6[2.5K]-135C` | 2.5 krpm | 135 °C |
+    | `COAT-UV6[3K]-135C` | 3.0 krpm | 135 °C |
+    | `COAT-UV6[3.5K]-135C` | 3.5 krpm | 135 °C |
+    | `COAT-UV6[4K]-135C` | 4.0 krpm | 135 °C |
+    | `COAT-UV6[5K]-135C` | 5.0 krpm | 135 °C |
+    | `COAT-UV6[6K]-135C` | 6.0 krpm | 135 °C |
+
+    All coat routes include an EBR (edge-bead removal) backside clean step.
+  </Tab>
+  <Tab title="Chain Recipes (BARC + UV6)">
+    Chain recipes spin and bake DSK101 and UV6 back-to-back in a single automated run. They are available for DSK baked at **185 °C** (developable BARC) and **220 °C** (dry-etchable BARC), combined with all UV6 spin-speed variants. Plan for ~10–15 minutes per wafer.
+
+    **Example names (185 °C DSK @ 1.5 krpm):**
+
+    | Chain Name | DSK Spin | UV6 Spin |
+    |------------|---------|---------|
+    | `COAT-DSK101[1.5K]-185C-UV6[2K]-135C` | 1.5 krpm | 2.0 krpm |
+    | `COAT-DSK101[1.5K]-185C-UV6[3K]-135C` | 1.5 krpm | 3.0 krpm |
+    | `COAT-DSK101[1.5K]-185C-UV6[5K]-135C` | 1.5 krpm | 5.0 krpm |
+
+    Equivalent chains exist for 5 krpm DSK and 220 °C DSK bake — follow the same naming convention.
+  </Tab>
+  <Tab title="PEB and Develop">
+    After ASML exposure, you run a post-exposure bake (PEB) followed by AZ300MIF develop. Developer flows continuously during the develop step, so develop times on this tool are approximately **50% shorter** than equivalent beaker develop times.
+
+    **PEB only:**
+
+    | Route Name | PEB | Notes |
+    |------------|-----|-------|
+    | `BAKE-135C-90S` | 135 °C, 90 s + 15 s cool | Requires HP1 = 135 °C |
+
+    **PEB + Develop (10–45 s, 5 s increments):**
+
+    `BAKE-135C-90S-DEV[MIF300]-SPIN[300RPM]-{time}S`
+
+    **Develop only (no PEB):**
+
+    `DEV[MIF300]-SPIN[300RPM]-{time}S`
+
+    Available develop times: 10, 15, 20, 25, 30, 35, 40, 45 seconds.
+  </Tab>
+</Tabs>
+
+---
+
+## Lift-Off Recipes
+
+Lift-off is a subtractive patterning technique where you deposit metal (or another material) over a patterned photoresist, then dissolve the resist to "lift" the unwanted material away. A critical requirement is a **re-entrant (undercut) resist profile** so the deposited film is not continuous at the sidewall.
+
+<Tip>
+Keep your metal deposition directional (e-beam evaporation rather than sputtering) and limit total metal thickness to no more than ~1/3 of the resist opening gap for clean lift-off. See the [Lift-Off Description/Tutorial](https://wiki.nanofab.ucsb.edu/w/images/b/bc/Liftoff-Techniques.pdf) for a full explanation of limits and design considerations.
+</Tip>
+
+<Accordion title="I-Line Lift-Off: LOL2000 Bi-Layer">
+  Uses a **LOL2000 underlayer** beneath any i-line imaging resist (SPR 220, SPR 955, AZ4110, etc.).
+
+  - **Metal thickness limit:** up to ~130 nm
+  - **Gap requirement:** ≥ 500–1000 nm between adjacent metal features
+  - **Compatible tools:** GCA 6300 Stepper, AutoStep 200, Contact Aligner, MLA150
+  - **Process:** Single expose + develop cycle. LOL2000 develops isotropically in AZ300MIF to create the undercut profile automatically.
+  - See the wiki page **"Lift-Off with I-Line Imaging Resist + LOL2000 Underlayer"** for full spin/bake/develop details.
+</Accordion>
+
+<Accordion title="I-Line Lift-Off: PMGI Bi-Layer (Contact Aligner)">
+  Uses a **PMGI underlayer** (SF3, SF5, SF8, SF11, or SF15) with a multiple DUV flood-expose + 101B develop cycle to build deeper undercut.
+
+  - **Metal thickness range:** ~800 nm to ~2.5 µm
+  - **Process:** (1) Spin PMGI + bake; (2) Spin i-line imaging resist + bake; (3) Expose with contact aligner; (4) Two DUV flood-expose + 101B develop cycles to open the PMGI; (5) Final resist develop.
+  - DUV flood expose time: **5 min per cycle** (lamp optics updated — no longer 10 min).
+  - Developer: use **101B** (replaces the legacy SAL/101A developer).
+  - Two DUV flood cycles are needed because PMGI absorbs 248 nm strongly and the first exposure does not fully penetrate thick films.
+  - Process can be adapted to stepper or MLA tools.
+</Accordion>
+
+<Accordion title="DUV Lift-Off: UV6 + PMGI Bi-Layer">
+  Uses the **ASML DUV Stepper** with UV6-0.8 imaging resist over a PMGI underlayer.
+
+  - **Metal thickness limit:** up to ~65 nm
+  - **Gap requirement:** ~350 nm between metal features
+  - **Process:** Single expose/develop cycle — the PMGI undercut is generated automatically during the DUV develop step.
+  - Use thicker PMGI grades (SF8, SF11) for slightly thicker metals.
+  - See the wiki page **"Lift-Off with DUV Imaging + PMGI Underlayer"** for full recipe details.
+</Accordion>
+
+---
+
+## Low-K Spin-On Dielectrics
+
+Spin-on dielectrics allow you to deposit thick, planarizing low-dielectric-constant films without a CVD tool. The Nanofab stocks three materials:
+
+<Accordion title="Photo BCB (Cyclotene 4024-40)">
+  Photosensitive benzocyclobutene — negative-tone, directly patternable without a separate etch step. Requires AP3000 BCB adhesion promoter on most substrates. Cure temperature and atmosphere (N₂ purge) are critical to final dielectric constant and film stress.
+
+  - **Datasheet / process recipe:** [Cyclotene 4024-40 Process Guide](https://wiki.nanofab.ucsb.edu/w/images/e/ef/Lithography-BCB-photo-lowk-dielectric-spinon-4024-40-revA.docx)
+</Accordion>
+
+<Accordion title="Standard BCB (Cyclotene 3022-46)">
+  Non-photosensitive BCB. Pattern with a conventional hard-mask or photoresist and O₂-containing plasma etch. Planarizes well over metal interconnect topography.
+
+  - **Datasheet / process recipe:** [Cyclotene 3022-46 Process Guide](https://wiki.nanofab.ucsb.edu/w/images/7/72/BCB-cyclotene-3000-revA.pdf)
+  - Additional notes on adhesion and rework are available on the wiki.
+</Accordion>
+
+<Accordion title="Spin-On Glass (Honeywell SOG T512B)">
+  Hydrogen silsesquioxane-based spin-on glass. Non-photosensitive. Provides excellent planarization and good etch selectivity to silicon. Cure in a tube furnace or hotplate ramp; avoid moisture before cure.
+
+  - **Application data / bake guide:** [512B Application Data](https://wiki.nanofab.ucsb.edu/w/images/c/c4/512B-Application-Data-Bake-revA.pdf)
+  - **Datasheet:** [512B Datasheet](https://wiki.nanofab.ucsb.edu/w/images/f/f6/512B-Datasheet-revA.pdf)
+</Accordion>
+
+---
+
+## Chemicals and Datasheets
+
+The table below lists all lithography chemicals stocked in the Nanofab. Datasheets contain spin-speed vs. thickness curves, typical bake temperatures and times, exposure sensitivities, and developer compatibilities. Always check the datasheet before using a new resist.
+
+<Tip>
+The complete list — with direct PDF links for every chemical — is maintained on the [Lithography Recipes wiki page](https://wiki.nanofab.ucsb.edu/wiki/Lithography_Recipes#Chemicals_Stocked_.2B_Datasheets). The table below is a quick reference; the wiki is the authoritative source.
+</Tip>
+
+| Category | Stocked Items |
+|----------|--------------|
+| **Positive PR (i-line/broadband)** | AZ4110, AZ4210, AZ4330RS, AZ4620, OCG825-35CS, SPR220-3.0, SPR220-7.0, SPR955CM-0.9, SPR955CM-1.8, THMR-IP3600 HP D |
+| **Positive PR (DUV 248 nm)** | UV6-0.8, UV210-0.3, UV26-2.5 |
+| **Negative PR (i-line/broadband)** | AZ5214-EIR, AZnLOF2020, AZnLOF2035, AZnLOF2070, AZnLOF5510, NR9-1000PY, NR9-3000PY, NR9-6000PY, SU-8 2005/2010/2015, SU-8 2075 |
+| **Negative PR (DUV 248 nm)** | UVN-30-0.8 |
+| **Underlayers** | LOL2000, PMGI SF3/SF5/SF8/SF11/SF15 |
+| **E-beam Resists** | PMMA, P(MMA-MAA) copolymer, maN-2403 |
+| **BARC / ARC** | XHRiC-11 (i-line), DUV42P-6 (DUV dry-etchable), DS-K101-304 (DUV developable) |
+| **Contrast Enhancement** | CEM365iS |
+| **Adhesion Promoters** | HMDS, AP3000, OmniCoat (SU-8), OrmoPrime08 |
+| **Spin-On Dielectrics** | BCB Cyclotene 3022-46, BCB Cyclotene 4024-40, Honeywell SOG 512B |
+| **Developers** | AZ400K (1:4), AZ300MIF, DS2100 (BCB), SU-8 Developer, 101B (DUV PMGI) |
+| **Removers / Strippers** | AZ NMP (replaces 1165), AZ300T, Remover PG (SU-8), AZ EBR (PGMEA) |
+| **Nanoimprint Resists** | NX1020, MRI-7020, MR-UVCur21, Ormostamp |
+
+<Note>
+Item numbers in parentheses on the wiki indicate the specific formulation stocked when a datasheet covers multiple viscosities. Always verify which formulation is on the shelf before writing your spin recipe.
+</Note>

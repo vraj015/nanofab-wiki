@@ -1,0 +1,236 @@
+---
+title: "Dry Etching Recipes and Material Compatibility Guide"
+sidebarTitle: "Dry Etching"
+description: "Plasma etch recipes and material compatibility matrix for RIE, deep silicon Bosch, ICP fluorine, Panasonic ICP, and Oxford ICP etchers at UCSB Nanofab."
+---
+
+Dry etching at the Nanofab spans a wide range of plasma chemistries and tool configurations — from simple RIE barrel etchers for resist stripping to high-density ICP systems capable of etching deep trenches in silicon, compound semiconductors, and hard dielectrics. This page explains the process maturity ranking system, describes the key etch tools and their principal recipes, and provides a comprehensive material-vs-tool compatibility matrix to help you choose the right system for your process.
+
+<Note>
+Etch rates, selectivities, and sidewall profiles depend heavily on chamber condition, loading effects, and your mask material. Always run a test etch and measure before committing to your final wafer.
+</Note>
+
+## Process Maturity Ranking
+
+Every process entry in the compatibility matrix is tagged with a maturity level:
+
+| Level | Meaning |
+|-------|---------|
+| **A** | Process **A**llowed — materials available but the process has never been run |
+| **R1** | Run at least once |
+| **R2** | Run and procedure is documented |
+| **R3** | Run, documented, and supporting data are available |
+| **R4** | Documented procedure with regular (≥ 4×/year) data; **no** in-situ control |
+| **R5** | Documented procedure with regular (≥ 4×/year) data **and** in-situ control |
+| **R6** | Full SPC control charts and limits — a controlled process |
+
+---
+
+## Etch Tools
+
+<Tabs>
+  <Tab title="RIE Tools">
+    ### RIE 2 (MRC)
+
+    A parallel-plate reactive-ion etcher suited for compound semiconductor (GaAs/InP family), II-VI (CdZnTe, ZnS, ZnSe), and ITO etching. Contact the tool supervisor for current gas availability and chamber condition before scheduling.
+
+    ### RIE 5 (PlasmaTherm)
+
+    Versatile parallel-plate RIE used for:
+
+    - **Al** (Cl₂/BCl₃ chemistry) — R2
+    - **Cr** — R2
+    - **GaAs / AlGaAs / GaN** — R3
+    - **Photoresist and ARC** (O₂/CF₄) — R3
+
+    RIE tools operate at lower plasma density than ICP systems, which generally results in lower etch rates but can be advantageous when you need lower ion energies to minimize lattice damage.
+  </Tab>
+  <Tab title="Deep Silicon (DSEIII)">
+    ### DSEIII Deep Silicon Etcher (PlasmaTherm)
+
+    The DSEIII uses the **Bosch process** — alternating C₄F₈ passivation and SF₆/Ar etch cycles — to etch deep, near-vertical trenches in silicon with minimal lateral undercut.
+
+    **High-Rate Bosch Etch (R6):**
+    - Target depth: ~40 µm and beyond
+    - Chemistry: C₄F₈ (passivation) / SF₆ + Ar (etch), alternating cycles
+    - Result: scalloped sidewalls (~100–300 nm peak-to-valley) inherent to the Bosch process
+
+    **Single-Step Low Etch Rate / Smooth Sidewall (R3):**
+    - Reduced cycle times or continuous SF₆/C₄F₈ mix for smoother sidewalls at the cost of lower etch rate
+    - Suitable for optical MEMS, waveguide membranes, or applications where sidewall roughness matters
+
+    **SiO₂ Etch (DSEiii) — R3:**
+    - Available for oxide hard-mask removal or deep oxide etching within the silicon etcher context.
+
+    <Tip>
+    Design your dicing streets and etch-stop structures to account for the ~200–300 nm Bosch scallop if your devices are sensitive to sidewall roughness or optical scatter.
+    </Tip>
+  </Tab>
+  <Tab title="Fluorine ICP">
+    ### Fluorine ICP Etcher (PlasmaTherm SLR)
+
+    A high-density ICP system optimized for fluorine-based dielectric and silicon etching with excellent uniformity and endpoint detection.
+
+    **SiO₂ Etch (R6 — best-characterized process in the facility):**
+    - Chemistry: CHF₃ / CF₄
+    - High selectivity to Si and photoresist masks
+
+    **Si Etch (R6):**
+    - Chemistry: C₄F₈ / SF₆ / CF₄ (tunable ratio)
+    - Also handles **W and TiW** (R3) and **photoresist/ARC** removal (R3)
+
+    **Si₃N₄ Etch (R3):**
+    - CHF₃/CF₄ chemistry, similar to SiO₂ but with adjusted gas ratio for nitride selectivity
+
+    Process control data (etch rate, uniformity, selectivity over time) are published on the [Nanofab Process Control page](https://wiki.nanofab.ucsb.edu/wiki/Process_Group_-_Process_Control_Data).
+  </Tab>
+  <Tab title="ICP Etch 2 (Panasonic)">
+    ### ICP Etch 2 (Panasonic E626I)
+
+    A versatile ICP etcher with a broad materials portfolio including metals, III-Vs, dielectrics, and organics. The most mature processes on this tool include:
+
+    - **GaAs** — R6 (most mature process on the tool)
+    - **Al** — R2 (Cl₂/BCl₃)
+    - **Cr** — R1
+    - **Ru (Ruthenium)** — R3; useful as a hard mask for SiO₂ etching
+    - **Al₂O₃** — R3
+    - **SiO₂** — R6
+    - **SiN** — R3
+    - **InP** — R1
+    - **GaSb** — R1
+    - **GaN** — R1
+    - **Nb, Ta, Ti, W** — R1
+
+    <Note>
+    Check the [ICP Etching Recipes wiki page](https://wiki.nanofab.ucsb.edu/wiki/ICP_Etching_Recipes) for specific gas flows, pressure, ICP power, and bias power for each material before your first run.
+    </Note>
+  </Tab>
+  <Tab title="Oxford ICP (Cobra)">
+    ### Oxford ICP Etcher (PlasmaPro 100 Cobra)
+
+    The Oxford ICP features a temperature-controlled stage and is the primary tool for III-V compound semiconductor etching at elevated temperatures, which improves etch rate and reduces polymer redeposition.
+
+    **InP Ridge Etch (R6 — most mature process):**
+    - Chemistry: Cl₂ / H₂ / Ar
+    - Stage temperature: **200 °C**
+    - Achieves smooth, low-damage ridge sidewalls for photonic waveguide fabrication
+    - Also etches InGaAsP (R3) and InGaAlAs (R1) in the same chemistry
+
+    **GaN Etch (R6):**
+    - Chemistry: Cl₂ / BCl₃ / Ar
+    - Stage temperature: **200 °C**
+    - Also etches AlGaN (R2) and GaAs (R3) with the same Cl-based chemistry
+    - GaSb: R1
+
+    **GaAs Etch (R3):**
+    - Cl₂/H₂/Ar or Cl₂/BCl₃/Ar depending on selectivity requirements
+
+    <Warning>
+    The Oxford ICP stage heats to 200 °C. Ensure your mounting adhesive, photoresist, and any polymer films on the wafer are thermally stable at this temperature before loading.
+    </Warning>
+  </Tab>
+</Tabs>
+
+---
+
+## Oxygen Plasma and Surface Preparation Tools
+
+Several tools are dedicated to photoresist stripping, surface activation, and organic removal — they are not etchants for device materials but are critical for process cleanliness.
+
+| Tool | Primary Use | Notes |
+|------|------------|-------|
+| **YES EcoClean** (Plasma Clean) | O₂/N₂ plasma clean for surface prep | R3 for PR/organics |
+| **Technics PEII Ashers** (×2) | O₂ ashing of photoresist and ARC | R3; standard PR strip |
+| **EVG 810** (Plasma Activation) | O₂ or Ar plasma for wafer bonding surface activation | R-rated for PR strip |
+
+---
+
+## Material Compatibility Matrix
+
+The matrix below maps each material to the etch tools that have documented processes. Use the maturity code as a guide to process confidence. For the most up-to-date links to specific recipes, consult the [Dry Etching Recipes wiki page](https://wiki.nanofab.ucsb.edu/wiki/Dry_Etching_Recipes).
+
+### Metals
+
+| Material | RIE 2 (MRC) | RIE 5 (PT) | DSEIII | F-ICP | ICP Etch 2 (Pan.) | Oxford ICP | CAIBE |
+|----------|:-----------:|:----------:|:------:|:-----:|:-----------------:|:----------:|:-----:|
+| Ag | — | — | — | — | — | — | R1 |
+| Al | — | R2 | — | — | R2 | — | R1 |
+| Au | — | — | — | — | — | — | R3 |
+| Cr | — | R2 | — | — | R1 | — | R1 |
+| Cu | — | — | — | — | — | — | R1 |
+| Ge | — | — | — | — | R1 | — | R1 |
+| Mo | — | — | — | — | — | — | R1 |
+| Nb | — | — | — | — | R1 | — | — |
+| Ni | — | — | — | — | — | — | R3 |
+| Pt | — | — | — | — | — | — | R3 |
+| Ru | — | — | — | — | R3 | — | R1 |
+| Si | — | — | R6/R3 | R6 | R1 | — | R1 |
+| Ta | — | — | — | — | R1 | — | R1 |
+| Ti | — | — | — | — | R1 | — | R1 |
+| TiW | — | — | — | R3 | R1 | — | — |
+| W | — | — | — | R3 | R1 | — | R1 |
+
+### Dielectrics
+
+| Material | RIE 2 | RIE 5 | F-ICP | ICP Etch 2 | Oxford ICP | CAIBE |
+|----------|:-----:|:-----:|:-----:|:----------:|:----------:|:-----:|
+| Al₂O₃ | — | — | — | R3 | — | R1 |
+| Al₂O₃ (Sapphire) | — | — | — | R1 | — | R1 |
+| HfO₂ | — | — | — | — | — | R1 |
+| SiC | — | — | — | R1 | — | R1 |
+| SiN | — | — | R3 | R3 | — | R1 |
+| SiO₂ | — | — | R6 | R6 | — | R1 |
+| SiOxNy | — | — | — | R1 | — | R1 |
+| Ta₂O₅ | — | — | — | R1 | — | R1 |
+| TiN | — | — | — | — | — | R1 |
+| TiO₂ | — | — | — | — | — | R1 |
+| ZrO₂ | — | — | — | R1 | — | R1 |
+
+### III-V Semiconductors
+
+| Material | RIE 2 | RIE 5 | ICP Etch 2 | Oxford ICP | CAIBE |
+|----------|:-----:|:-----:|:----------:|:----------:|:-----:|
+| GaAs | — | R3 | R6 | R3 | R1 |
+| AlGaAs | — | R3 | R1 | R3 | R1 |
+| GaN | — | R3 | R1 | R6 | R1 |
+| AlGaN | — | — | — | R2 | R1 |
+| GaSb | — | — | R1 | R1 | R1 |
+| InP | R3 | — | R1 | R6 | R3 |
+| InGaAsP | R3 | — | — | R3 | R1 |
+| InGaAlAs | R3 | — | — | R1 | R1 |
+
+### Organics and Polymer Films
+
+| Material | RIE 5 | F-ICP | ICP Etch 2 | Ashers | YES EcoClean |
+|----------|:-----:|:-----:|:----------:|:------:|:------------:|
+| BCB | — | — | A | — | — |
+| Photoresist | R3 | R3 | R3 | R3 | R3 |
+| SU-8 | — | — | A | — | — |
+| ARC | — | R3 | R3 | R3 | R3 |
+
+<Note>
+"—" indicates no documented process; the tool may still be physically capable of etching the material. Contact the tool supervisor before attempting any undocumented etch. "A" means the process is allowed but has never been run — you would be the first, so additional characterization is expected.
+</Note>
+
+---
+
+## General Dry Etching Guidance
+
+<Accordion title="Mask Material Selection">
+  Your etch mask must survive the plasma long enough to pattern your device layer. Common mask options and rough selectivities:
+
+  - **Photoresist**: suitable for shallow etches; erodes quickly in fluorine plasmas etching oxide or nitride
+  - **SiO₂ hard mask**: excellent selectivity against Si and III-V etches; patterned by fluorine ICP
+  - **Metal hard masks (Cr, Ni, Ru)**: used for deep or long etches where PR would not survive; Ru is particularly useful for deep SiO₂ etching
+  - **SiN hard mask**: moderate selectivity; good for GaAs/InP etches
+
+  Always calculate your expected mask erosion rate and verify you have sufficient mask thickness before starting.
+</Accordion>
+
+<Accordion title="Loading Effects">
+  Plasma etch rates can vary significantly with the fraction of exposed etchable area on your wafer (loading effect). If you are etching small features on a mostly-masked wafer, rates may be higher than reported values; if etching large open areas, rates may be lower. Characterize your specific pattern density.
+</Accordion>
+
+<Accordion title="Edge-Bead and Clamping">
+  Tools that use top-side clamps (some ICP tools) require edge-bead removal from your photoresist before loading. Consult the [Edge-Bead Removal Techniques](https://wiki.nanofab.ucsb.edu/wiki/Photolithography_-_Manual_Edge-Bead_Removal_Techniques) page for methods.
+</Accordion>
