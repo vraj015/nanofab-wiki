@@ -126,7 +126,9 @@ This page collects the questions staff hear most often from new and returning us
   **Important FTP client settings to avoid being blocked:**
   - Set maximum simultaneous connections to **3 or fewer**
   - Disable any "retry on failure" or "unlimited reconnect" options
-  - WinSCP and Filezilla both default to unlimited connections — change this before your first download session
+  - **WinSCP** defaults to unlimited connections and has **two separate settings** you must reduce: one under the Bookmark/Connection settings and one in the main Program Options. Look for anything that allows multiple connections or retries and reduce or disable them.
+  - **Filezilla** also defaults to unlimited connections — reduce this before your first download session.
+  - **CyberDuck**: In Preferences, set *Transfers → General → Transfer Files* to **Open single connection**, and uncheck *Connection → Repeat failed networking tasks*.
 
   **First-time folder note:** The first time you create a new folder on a tool computer, it will not appear on the SFTP server until around midnight that night. After that, files sync hourly.
 

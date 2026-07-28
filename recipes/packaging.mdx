@@ -44,8 +44,8 @@ The table below lists recommended Thermocarbon resinoid blades for all commonly 
 | Alumina, AlN | 2.187-8C-54RU-3 | 25 kRPM | 0.5–2 mm/s | 8 |
 | Ceramic | 2.187-4C-30RU-3 | 18 kRPM | 0.5–2 mm/s | 7–9 |
 | GaAs | 2.187-4C-9RU-3 | 35 kRPM | 1–5 mm/s | 4.5 |
-| GaN (< 550 µm thick) | 2.187-4C-30RU-3 | 35 kRPM | 0.5–3 mm/s | 9 |
-| GaN (≥ 550 µm thick) | 2.187-8C-30RU-3 | 35 kRPM | 0.5–2 mm/s | 9 |
+| GaN (&lt; 550 µm thick) | 2.187-4C-30RU-3 | 35 kRPM | 0.5–3 mm/s | 9 |
+| GaN (&gt; 550 µm thick) | 2.187-8C-30RU-3 | 35 kRPM | 0.5–2 mm/s | 9 |
 | Glass / Fused Silica | 2.187-4C-22RU-3 | 25 kRPM | 1–5 mm/s | 5.3–6.5 |
 | Ga₂O₃ ⚠️ | 2.187-8C-54RU-3 | 18 kRPM | 0.5 mm/s | 9 |
 | InP | 2.187-4C-9RU-3 | 35 kRPM | 1–5 mm/s | 9 |
@@ -81,7 +81,7 @@ Dicing generates coolant-suspended debris that will contaminate your device surf
     </Tip>
   </Tab>
   <Tab title="Blue Tape">
-    Low-tack, residue-free blue tape is a solvent-free alternative to PR coating. It is easiest to apply and remove for **larger die** (> ~5 mm square).
+    Low-tack, residue-free blue tape is a solvent-free alternative to PR coating. It is easiest to apply and remove for **larger die** (&gt; ~5 mm square).
 
     **Application:**
     1. Position the wafer in front of the blue tape-roll dispenser with the tape attached to the bench surface above the wafer
@@ -108,7 +108,7 @@ The standard mounting method for the ADT 7100 is **Ultron 1042R-B UV-release tap
 
 Follow the [UV Tape Mounting Standard Procedure](https://wiki.nanofab.ucsb.edu/w/index.php?title=ADT_WM-966_-_UV_Tape_Mounting_Standard_Procedure) on the wiki for detailed mounting steps.
 
-**Blade exposure:** Ensure the blade tip extends at least **0.30 mm** below the flange face; if clearance A < 0.30 mm, the flange may contact your wafer, damaging both the tool and your sample. Use the blade exposure table to select the appropriate flange diameter for your wafer thickness.
+**Blade exposure:** Ensure the blade tip extends at least **0.30 mm** below the flange face; if clearance A &lt; 0.30 mm, the flange may contact your wafer, damaging both the tool and your sample. Use the blade exposure table to select the appropriate flange diameter for your wafer thickness.
 
 | Flange Diameter | Blade Exposure (2.187" OD blade) |
 |:--------------:|:--------------------------------:|
@@ -122,7 +122,7 @@ Follow the [UV Tape Mounting Standard Procedure](https://wiki.nanofab.ucsb.edu/w
 
 ### Wax Mounting for Small Die
 
-If your final die size will be **< ~3 mm square**, the contact area between each die and the UV-release tape decreases rapidly once you begin cross-cuts, and small die can be ejected into the cooling water stream. In this case, mount your wafer on a silicon carrier using **CrystalBond 509 wax** for a much stronger hold.
+If your final die size will be **&lt; ~3 mm square**, the contact area between each die and the UV-release tape decreases rapidly once you begin cross-cuts, and small die can be ejected into the cooling water stream. In this case, mount your wafer on a silicon carrier using **CrystalBond 509 wax** for a much stronger hold.
 
 <Accordion title="CrystalBond Wax Mounting Procedure (Bay 5 Solvent Bench)">
   1. Prepare a clean silicon carrier wafer at least ~5 mm larger on each side than your sample.
@@ -143,7 +143,7 @@ If your final die size will be **< ~3 mm square**, the contact area between each
 
 ### Dual-Pass Dicing
 
-For substrates with **Mohs hardness ≥ 9** and thickness **> 400 µm** (Ga₂O₃, Sapphire, thick GaN, SiC), a single full-depth pass overloads the blade and causes rapid wear or breakage. Use **dual-pass dicing** instead:
+For substrates with **Mohs hardness ≥ 9** and thickness **&gt; 400 µm** (Ga₂O₃, Sapphire, thick GaN, SiC), a single full-depth pass overloads the blade and causes rapid wear or breakage. Use **dual-pass dicing** instead:
 
 **Recipe setup:**
 
